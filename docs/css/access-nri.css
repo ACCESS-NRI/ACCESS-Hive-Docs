@@ -928,8 +928,33 @@ details.code {
   text-align: center;
 }
 
-/* =============================================================== 
-  Header 
+/* =================================================
+   Footer Links CSS: Remove bullets in unordered list
+   ===================================================
+*/
+.md-typeset ul.no-bullets, 
+.md-typeset ul.no-bullets li {
+  list-style-type: none;  /* Remove the bullets */
+}
+
+.md-typeset ul.no-bullets {
+  padding: 0; /* Remove default left indentation */
+  margin: 0; /* Remove default top/bottom spacing */
+}
+
+.md-typeset ul.no-bullets li {
+  margin-left: 0; /* Remove left margin for each list item */
+}
+
+.md-footer-meta.md-typeset.md-grid.footer-links {
+  gap: 2rem;
+  padding: 1rem 0.2rem;
+  justify-content: space-between;
+}
+
+/* ===============
+   Header 
+   ===============
 */
 /* Main title */
 .md-header__title {
@@ -1522,3 +1547,4 @@ div.release-table td:nth-child(3) {
 div.release-table td:nth-child(4) {
   background-color: var(--success-bg) 
 }
+
