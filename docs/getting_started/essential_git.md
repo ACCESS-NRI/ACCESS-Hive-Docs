@@ -2,7 +2,7 @@
 
 ## Introduction
 
-Not sure which Git command to use next? This guide is a quick reference for everyday Git workflows, including contributions to ACCESS-NRI repositories.
+Do you use Git but find it hard to remember which command to use? This guide is a quick reference for everyday Git workflows, including contributions to ACCESS-NRI repositories.
 
 Designed for users with some familiarity with Git, it helps you find **which commands to use, when and how**, whether you need to:
 
