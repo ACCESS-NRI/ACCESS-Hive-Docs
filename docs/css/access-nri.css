@@ -947,9 +947,23 @@ details.code {
 }
 
 .md-footer-meta.md-typeset.md-grid.footer-links {
-  gap: 2rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 columns x 2 rows at full width */
+  gap: 1.5em 2em;
   padding: 1rem 0.2rem;
-  justify-content: space-between;
+  max-width: 45rem;
+  margin-inline: auto;
+  padding: 1rem 1.5rem;
+}
+
+.footer-links li, 
+.footer-links li a {
+  font-size: 0.6rem;
+}
+
+.footer-links li a:hover {
+  opacity: 0.75;
+  transition: opacity 0.2s;
 }
 
 /* ===============
