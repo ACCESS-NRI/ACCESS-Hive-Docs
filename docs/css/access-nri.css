@@ -948,10 +948,9 @@ details.code {
 
 .md-footer-meta.md-typeset.md-grid.footer-links {
   display: grid;
-  grid-template-columns: repeat(3, 1fr); /* 3 columns x 2 rows at full width */
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); /* 3 columns x 2 rows at full width */
   gap: 1.5em 2em;
   padding: 1rem 0.2rem;
-  max-width: 45rem;
   margin-inline: auto;
   padding: 1rem 1.5rem;
 }
@@ -959,10 +958,11 @@ details.code {
 .footer-links li, 
 .footer-links li a {
   font-size: 0.6rem;
+  opacity: 0.80;
 }
 
 .footer-links li a:hover {
-  opacity: 0.75;
+  opacity: 0.65;
   transition: opacity 0.2s;
 }
 
