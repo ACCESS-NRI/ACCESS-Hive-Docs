@@ -17,194 +17,28 @@
   IN THE SOFTWARE.
 -->
 
-<footer class="md-footer">
-  <!-- Add footer links here -->
-  <div class="md-footer-meta md-typeset md-grid footer-links">
+{% for section in nav %} 
+  {% if section.children %} {% set index = section.children | selectattr("is_index") | first %}
     <div>
-      <h6><a href="/getting_started">Getting Started</a></h6>
+      <h6>
+        <a href="{{ (index.url if index else section.children[0].url) | url}}"
+          >{{ section.title }}</a
+        >
+      </h6>
       <ul class="no-bullets">
-        <li><a href="/getting_started/set_up_nci_account/">Set up NCI account</a></li>
-        <li><a href="/getting_started/are/">Australian Research Environment (ARE)</a></li>
-        <li><a href="/getting_started/environments/">conda/analysis3 Environment</a></li>
-        <li><a href="/getting_started/spack/">How to use Spack on Gadi</a></li>
+        {% for item in section.children if not item.is_index %} 
+          {% if item.children%} 
+            {# nested section: links to its landing page or first first page #} 
+            {% set sub = item.children | selectattr("is_index") | first %}
+            <li><a href="{{ (sub.url if sub else item.children[0].url) | url }}">
+              {{ item.title }}</a></li>
+          {% else %}
+            <li><a href="{{ item.url | url }}"{% if item.is_link %} target="_blank" 
+              rel="noopener">{{ item.title }}</a></li>
+          {% endif %} 
+        {% endfor %}
       </ul>
     </div>
-    <div>
-      <h6><a href="/models">Models</a></h6>
-      <ul class="no-bullets">
-        <li><a href="/models/access_models/">ACCESS Models</a></li>
-        <li><a href="/models/model_components/">Model Components</a></li>
-        <li><a href="/models/run_a_model/">Run a Model</a></li>
-        <li><a href="/models/build_a_model/">Build a Model</a></li>
-      </ul>
-    </div>
-    <div>
-      <h6><a href="/model_evaluation">Data & Model Evaluation</a></h6>
-      <ul class="no-bullets">
-        <li><a href="/model_evaluation/data/">Data</a></li>
-        <li><a href="/model_evaluation/evaluation_on_gadi/">Model Evaluation</a></li>
-        <li><a href="/model_evaluation/community_med/">Additional Resources</a></li>
-      </ul>
-    </div>
-    <div>
-      <h6><a href="/tutorials">Tutorials</a></h6>
-      <ul class="no-bullets">
-        <li><a href="/tutorials/models/">ACCESS-CM2</a></li>
-        <li><a href="/tutorials/intake/">ACCESS-NRI Intake Catalogue</a></li>
-        <li><a href="/tutorials/esmvaltool/">ESMVal Tool</a></li>
-        <li><a href="/tutorials/ilamb/">ILAMB</a></li>
-        <li><a href="/tutorials/payu/">Payu</a></li>
-      </ul>
-    </div>
-    <div>
-      <h6><a href="/community_resources">Community Resources</a></h6>
-      <ul class="no-bullets">
-        <li><a href="/community_resources/workshops_events_archive/">Workshops & Events Archive</a></li>
-        <li><a href="/community_resources/community_working_groups/">Working Groups</a></li>
-        <li><a href="/community_resources/external_resources/">External Resources</a></li>
-        <li><a href="/community_resources/glossaries/">Glossaries</a></li>
-      </ul>
-    </div>
-    <div>
-      <h6><a href="/about">About</a></h6>
-      <ul class="no-bullets">
-        <li><a href="/about/release_list/">ACCESS-NRI Releases</a></li>
-        <li><a href="/about/contact/">Contact</a></li>
-        <li><a href="/about/faq/">FAQ</a></li>
-        <li><a href="/about/user_support/">User Support</a></li>
-        <li><a href="/about/contribute/">How to Contribute</a></li>
-        <li><a href="/about/License/">License</a></li>
-      </ul>
-    </div>
-  </div>
-  <hr>
-  <div class="md-footer-meta md-typeset md-grid">
-    <div class="funding">
-      <div>Funded by</div>
-      <div>
-        <a
-          href="https://www.education.gov.au/ncris"
-          target="_blank"
-          rel="noopener"
-          title="NCRIS"
-        >
-          <img
-            src="{{ base_url }}/assets/footer-logos/ncris_logo.png"
-            alt="logo"
-          />
-        </a>
-      </div>
-    </div>
-    <div class="separation"></div>
-    <div class="partners">
-      <div>Partner Organisations</div>
-      <div>
-        <a
-          href="https://www.anu.edu.au"
-          target="_blank"
-          rel="noopener"
-          title="The Australian National University"
-        >
-          <img
-            src="{{ base_url }}/assets//footer-logos/anu_logo.svg"
-            alt="logo"
-          />
-        </a>
-        <a
-          href="https://www.bom.gov.au/"
-          target="_blank"
-          rel="noopener"
-          title="Australian Bureau of Meteorology"
-        >
-          <img
-            src="{{ base_url }}/assets/footer-logos/bom_logo_stacked_white.svg"
-            alt="logo"
-          />
-        </a>
-        <a
-          href="https://www.csiro.au/"
-          target="_blank"
-          rel="noopener"
-          title="CSIRO"
-        >
-          <img
-            src="{{ base_url }}/assets/footer-logos/csiro_logo.svg"
-            alt="logo"
-          />
-        </a>
-        <a
-          href="https://www.monash.edu"
-          target="_blank"
-          rel="noopener"
-          title="Monash University"
-        >
-          <img
-            src="{{ base_url }}/assets/footer-logos/monash-university_logo.svg"
-            alt="logo"
-          />
-        </a>
-        <a
-          href="https://www.unimelb.edu.au"
-          target="_blank"
-          rel="noopener"
-          title="The University of Melbourne"
-        >
-          <img
-            src="{{ base_url }}/assets/footer-logos/university-of-melbourne_logo.svg"
-            alt="logo"
-          />
-        </a>
-        <a
-          href="https://www.unsw.edu.au"
-          target="_blank"
-          rel="noopener"
-          title="The University of New South Wales"
-        >
-          <img
-            src="{{ base_url }}/assets/footer-logos/university-of-nsw_logo.svg"
-            alt="logo"
-          />
-        </a>
-        <a
-          href="https://www.utas.edu.au"
-          target="_blank"
-          rel="noopener"
-          title="The University of Tasmania"
-        >
-          <img
-            src="{{ base_url }}/assets/footer-logos/UniTas_BM_H.svg"
-            alt="logos"
-          />
-        </a>
-        <a
-          href="https://www.antarctica.gov.au"
-          target="_blank"
-          rel="noopener"
-          title="Australian Antarctic Program"
-        >
-          <img
-            src="{{ base_url }}/assets/footer-logos/aad_logo_white.png"
-            alt="logos"
-          />
-        </a>
-      </div>
-    </div>
-  </div>
-  <hr />
-  <div class="md-footer-meta__inner md-grid">
-    <div class="footer-left-components">
-      {% include "partials/copyright.html" %}
 
-      <div class="md-copyright">
-        <a
-          class="md-copyright__highlight underline"
-          href="https://reporting.access-nri-store.cloud.edu.au/privacy"
-        >
-          Privacy notice
-        </a>
-      </div>
-    </div>
-    {% if config.extra.social %} {% include "partials/social.html" %} {% endif
-    %}
-  </div>
-</footer>
+  {% endif %} 
+{% endfor %}
