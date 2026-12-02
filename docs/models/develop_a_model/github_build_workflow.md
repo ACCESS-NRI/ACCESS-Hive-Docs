@@ -1,3 +1,5 @@
+{% set ACCESS_MODEL = "ACCESS-OM2" %}
+{% set ACCESS_PACKAGE = "MOM5" %}
 [ACCESS models]: /models
 [om2 repo]: https://github.com/ACCESS-NRI/ACCESS-OM2
 [om2 config]: /models/access_models/access-om/#access-om2
@@ -7,15 +9,15 @@
     This page is tailored to experienced users and collaborators developing ACCESS models.<br>
     This step is *not* required if you *only* want to run a model. If you are looking for information on how to run a model, refer to the [Run a Model](/models/run_a_model) section.
 
-# Create Prereleases and Releases for an ACCESS Model
+# GitHub Build Workflow
 
 ## About
 
-The instructions below outline how to trigger automatic prerelease and release builds of an [ACCESS model][ACCESS models] by making use of the build and deployment workflows enabled by the [access-nri/build-cd repository](https://github.com/ACCESS-NRI/build-cd).
+The instructions below outline how to trigger automatic prerelease and release builds of an [ACCESS model][ACCESS models] by using the GitHub-based build and deployment workflows enabled by the [access-nri/build-cd repository](https://github.com/ACCESS-NRI/build-cd). This allows, for example, quick testing of new development features in a specific model configuration. The built model version is recorded permanently on GitHub and can be easily shared with others.
 
-This allows, for example, quick testing of the development of a new feature in a specific ACCESS Model configuration.
+If you want to iteratively modify, build from source and test a model within a terminal-based environment, refer to [Gadi Terminal Workflow](/models/develop_a_model/gadi_terminal_build_workflow) instead.
 
-The following instructions outline how to trigger a prerelease build of [ACCESS-OM2][om2 config] after modifying its [MOM5 component]. All other components of the official [ACCESS-OM2 release][om2 repo] will remain unchanged.
+The following instructions show how to trigger a prerelease build of [ACCESS-OM2][om2 config] after modifying its [MOM5 component]. All other components of the official [ACCESS-OM2 release][om2 repo] will remain unchanged.
 
 !!! tip
     The following instructions are valid (with simple tweaks) for all [ACCESS models].
