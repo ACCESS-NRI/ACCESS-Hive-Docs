@@ -159,7 +159,7 @@ nav:
     - Develop a Model:
       - models/develop_a_model/index.md
       - GitHub Build Workflow: models/develop_a_model/github_build_workflow.md
-      - Gadi-Terminal Build Workflow: models/develop_a_model/gadi_terminal_build_workflow.md
+      - Gadi Terminal Build Workflow: models/develop_a_model/gadi_terminal_build_workflow.md
       - Debug a Model: models/develop_a_model/debug_a_model.md
 
   - Data and Model Evaluation:

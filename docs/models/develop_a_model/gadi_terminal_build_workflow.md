@@ -1,7 +1,7 @@
 
 {% set ACCESS_MODEL = "ACCESS-OM3" %}
 {% set ACCESS_PACKAGE = "MOM6" %}
-{% set ACCESS_MODEL_URL = "https://github.com/ACCESS-NRI/ACCESS-OM3" %}
+{% set ACCESS_MODEL_URL = "https://github.com/ACCESS-NRI/" ~ ACCESS_MODEL %}
 {% set use_spack = "/getting_started/spack" %}
 [ACCESS models]: /models
 [model config]: models/access_models/access-om/#access-om3
@@ -12,20 +12,17 @@
 !!! warning
     This step is *not* required if you *only* want to run an ACCESS released model configuration. If you are looking for information on how to run a model, refer to the [Run a Model](/models/run_a_model) section.
 
-# Gadi-Terminal Build Workflow
-
-The instructions below cover the _Spack develop_ workflow, designed for iterative model development, where you repeatedly modify the source code, recompile, and test the model. They demonstrate how to modify the [model component] for [ACCESS-OM3][model config] and re-compile the relevant {{ACCESS_MODEL}} dependencies on [NCI](https://nci.org.au/about-us/who-we-are)'s supercomputer [_Gadi_][gadi] using the [Spack](https://spack.readthedocs.io) software manager.
+# Gadi Terminal Build Workflow
 
 ## About
 
-The following instructions outline how to build an ACCESS model and its dependencies, using the build-from-source package manager [Spack](https://spack.readthedocs.io).<br>
-
-These instructions may suit more advanced users who are making iterative changes and need to repeatedly modify the source code, recompile it and run tests. This option also requires setting up a Spack build environment.<br>
-If you want to modify and build a model, while maintaining a clear record of your changes and being able to share the modified builds with others, refer to [GitHub Build Workflow](/models/develop_a_model/github_build_workflow) instead.
+The instructions below outline how to build an ACCESS model and its dependencies from source in the terminal using [Spack](https://spack.readthedocs.io). This allows, for example, iterative development of a model by repeatedly modifying the source code, recompiling, and testing the model.
 
 The build workflow described in this page is specifically designed to run on [NCI](https://nci.org.au/about-us/who-we-are)'s supercomputer [_Gadi_][gadi].
 
-As an example, in the following instructions we will show how to modify [MOM5 component] for [ACCESS-ESM1.5][esm1.5 config] and re-compile the relevant ACCESS-ESM1.5 dependencies. All other components and packages (i.e., dependencies) of the official [ACCESS-ESM1.5 release]({{esm1_5_build_config}}) will remain unchanged.
+If you want to modify and build a model, while maintaining a clear record of your changes and being able to share the modified builds with others, refer to [GitHub Build Workflow](/models/develop_a_model/github_build_workflow) instead.
+
+The following instructions show how to modify [{{ACCESS_PACKAGE}}][model component] for [{{ACCESS_MODEL}}][model config] and re-compile all the remaining dependencies. All other components of the official [{{ACCESS_MODEL}} release]({{ACCESS_MODEL_URL}}) will remain unchanged.
 
 !!! tip
     The following instructions are valid (with simple tweaks) for all [ACCESS models].
