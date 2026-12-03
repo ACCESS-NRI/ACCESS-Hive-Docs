@@ -4,19 +4,13 @@
 
 Do you use Git but find it hard to remember which command to use? This guide is a quick reference for everyday Git workflows, including contributions to ACCESS-NRI repositories.
 
-Designed for users with some familiarity with Git, it helps you find **which commands to use, when and how**, whether you need to:
-
-- Inspect commits and changes
-- Work with branches
-- Fetch and integrate remote changes
-- Temporarily save unfinished work
-- Manage or undo changes to Git history
+Designed for users with some familiarity with Git, it helps you find **which commands to use, when and how**.
 
 !!! note
-    Run commands from inside your local repository unless you are cloning it. The examples below use generic branch names such as `main` and `feature`. Replace these with the branch names used in your repository.
+    All the following commands, with the exception of `git clone`, are meant to be run from inside your local repository. The examples below use generic branch names such as `main` and `feature`. Replace these with the branch names used in your repository.
 
 !!! info
-    Square brackets, such as `[<remote>]` indicate optional arguments. Angle brackets, such as `<branch>` indicate placeholders to replace with your own values. Do not type the brackets.
+    Angle brackets, such as `<branch>` indicate placeholders to replace with your own values. Square brackets, such as `[<remote>]` indicate optional arguments. Do not type the brackets.
 
 ## Find the right Git command
 Use the diagram below to find commonly used Git commands by task. 
@@ -62,9 +56,9 @@ flowchart LR
     class F,F1 stash
 ```
 
-## Core Git commands at a glance
+## Core Git commands
 
-These are a few core Git commands that are useful to keep handy in everyday Git workflows. Select a command to open its official Git documentation.
+The table below contains useful Git commands that are used frequently in Git workflows. Click on a command to go to its relevant section. Click on the manual emoji to open its official Git documentation.
 
 | Command | Example usage | Purpose |
 |---|---|---|
@@ -95,8 +89,7 @@ The `git clone` command creates a local copy of an existing repository, includin
 
 #### When to use {: .no-toc }
 
-- To start working on an existing repository.
-- To create a local copy of a remote repository for development or contribution.
+To create a local copy of a repository for development or contribution.
 
 #### How to use {: .no-toc }
 
@@ -150,7 +143,7 @@ git add -p
 
 !!! tip
 
-    Use `git status` to check which changes have been staged, or `git diff --staged` to review the changes before committing.
+    Use [`git status`](#git-status) to check which changes have been staged, or [`git diff --staged`](#git-diff) to review the changes before committing.
 
 ### Git commit
 
@@ -163,7 +156,7 @@ The `git commit` command records staged changes in the local repository's histor
 
 #### How to use {: .no-toc }
 
-Once the relevant changes have been staged using `git add`, run:
+Once the relevant changes have been staged using [`git add`](#git-add), run:
 
 ```bash
 git commit -m "<message>"
