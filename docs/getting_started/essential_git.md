@@ -257,7 +257,7 @@ For example,
 
 ### Git show
 
-The `git show` command lets you look into specific Git objects, usually one commit.
+The `git show` command lets you look into specific Git references.
 
 #### When to use {: .no-toc }
 
@@ -266,22 +266,16 @@ The `git show` command lets you look into specific Git objects, usually one comm
 - You want to double-check a tag's message and what commit it points to.
 
 #### How to use {: .no-toc }
-```
-git show <commit>
-```
-
-Running `git show` without an argument displays the commit currently referenced by HEAD.
-
-`<commit>` can be any Git reference (e.g., commit hash, branch name, tag, references like `HEAD~2`, etc.).
+The basic command to look into the commit for the current HEAD:
 
 You can also specify a single file after the Git reference, to see that file's version at that point in time:
 ```
-git show <commit>:<file-path>
+git show <git-ref>:<file-path>
 ```
 
 ### Git diff
 
-The `git diff` commands shows differences between versions of files. 
+The `git diff` commands shows differences between two Git references. 
 
 #### When to use {: .no-toc }
 
@@ -291,39 +285,35 @@ The `git diff` commands shows differences between versions of files.
 
 #### How to use {: .no-toc }
 
-A useful command to see the difference between the local branch and the remote branch:
 
 | Command | What it compares |
 |---|---|
 | `git diff` | Working tree against the staging area (unstaged changes). |
 | `git diff --staged` | Staging area against HEAD (staged changes). |
 | `git diff HEAD` | Working tree against HEAD (staged and unstaged tracked changes). |
-| `git diff HEAD origin/<branch>` | Current commit against the last fetched state of the remote branch. |
+| `git diff <git-ref>` | `<git-ref>` against current HEAD. |
+| `git diff <git-ref1> <git-ref2>` | `<git-ref1>` against `<git-ref2>`. |
 
 To inspect changes introduced by your branch since it diverged from `origin/main`:
 
 ```
 git fetch origin
-git diff origin/main...HEAD
+git diff origin/main
 ```
 
-To display the difference in a graphical diff program, run `git difftool -y --tool=<program>`. 
-For example, if you want to use the program `meld`, then run:
-```
-git difftool -y --tool=meld
-```
+To only show the number of insertions and deletions per file:
+
 
 ## Get remote changes
 
 ### Git fetch
 
-The `git fetch` command downloads commits and updates remote-tracking branches without integrating them into your current branch.
+The `git fetch` command downloads commits and updates remote-tracking branches without updating local branches.
 
 #### When to use {: .no-toc }
 
 - At the beginning of your work or before switching branches.
-- When you want to inspect remote updates before integrating them. 
-- When you have uncommitted changes that you do not want to disturb.
+- When you want to inspect remote updates before integrating them in your local repository. 
 - To update remote tracking branches when your local repository clone has become stale.
 
 #### How to use {: .no-toc }
@@ -337,36 +327,32 @@ This assumes that you have only one *remote*. It is also a good practice to keep
 git fetch -p
 ```
 to remove any remote-tracking references that no longer exist on the remote.
-The full command uses an optional *remote* and an optional *branch*, e.g.:
+The full command uses an optional *remote* and an optional *branch*:
 ```
 git fetch [<remote>] [<branch>]
 ```
 
 !!! tip
-    Unlike `git pull`, `git fetch` does not merge or rebase changes into your current branch. This makes it useful when you want to inspect remote updates before integrating them.
+    Unlike `git pull`, `git fetch` does not merge or rebase changes into your current branch. This makes it useful when you want to inspect remote updates before integrating them in your local repository.
 
 ### Git pull
 
-The `git pull` command updates your remote tracking branches *and* updates the local branch in your current workspace to match the remote.
+The `git pull` command updates your remote-tracking branches *and* updates the local branch in your current workspace to match the remote.
 
 #### When to use {: .no-toc }
 
-At the beginning of your work and before switching branches.
-
-Use `git pull`:
-
-- To update the local branch in your current workspace when the branch is clean and there are no uncommitted changes and no potential merge conflicts from the remote tracking branch.
-
-- To update the local branch when you are prepared to deal with merge conflicts coming from the remote tracking branch.
+- At the beginning of your work.
+- To update the local branch in your current workspace when there are no uncommitted changes or potential merge conflicts from the remote-tracking branch.
+- To update the local branch in your current workspace when you are prepared to resolve merge conflicts coming from the remote-tracking branch.
 
 #### Recommended usage {: .no-toc }
 
-Before running `git pull`, make sure you are on the local branch that you want to update. Then run
+Update the currently checked-out local branch:
 ```
 git pull
 ```
 
-The full command also uses an optional *remote* and an optional *branch*, e.g.:
+The full command also uses an optional *remote* and an optional *branch*:
 ```
 git pull [<remote>] [<branch>]
 ```
@@ -374,14 +360,8 @@ git pull [<remote>] [<branch>]
 !!! Warning 
     If your local and remote branches have diverged, `git pull` by default reports an error asking you to specify how to reconcile the divergent branches.
 
-To reapply your local commits on top of the latest remote commits, use:
 
-| Command | Behaviour |
-|---|---|
-| `git pull --no-rebase` | Integrate remote changes using merge. |
-| `git pull --rebase` | Replay local commits on top of the fetched commits. |
-
-See `git merge` and `git rebase` here for more details. 
+See [`git merge`](#git-merge) and [`git rebase`](#git-rebase) for more details. 
 
 ## Work with branches
 
@@ -390,7 +370,7 @@ The `git branch` command lists, creates or manages branches without switching to
 
 #### When to use {: .no-toc }
 - To see which branches are available.
-- To check which branch are you currently on.
+- To check which branch you are currently on.
 - To create or remove a local branch.
 
 #### How to use {: .no-toc }
@@ -405,12 +385,12 @@ Use `git switch` to move to a different branch.
 
 ### Git switch
 
-Git switch allows us to switch the `HEAD` to a different branch.
+Git switch allows us to switch the HEAD to a different branch.
 
 #### When to use {: .no-toc }
 
-- To create a new branch.
 - To switch to an existing branch, either local or remote.
+- To create a new branch.
 
 #### How to use {: .no-toc }
 
@@ -430,7 +410,7 @@ To switch to a branch that already exists locally, simply use:
 git switch <existing_branch>
 ```
 
-If this branch only exist on the remote directory but not locally, please use:
+If this branch only exists on the remote directory but not locally, please use:
 ```
 git switch --track origin/<existing_branch>
 ```
