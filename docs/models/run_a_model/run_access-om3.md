@@ -354,9 +354,9 @@ The run length is set by `stop_option` and `stop_n` in the `CLOCK_attributes` se
 
     CLOCK_attributes::
          ...
-         stop_n = 2
+         stop_n = 6
          stop_option = nmonths
-         ...
+    ...
 
 Common options for `stop_option` are `ndays`, `nmonths` and `nyears`. `stop_n` provides the numerical count for `stop_option`.
 
