@@ -350,34 +350,23 @@ The default `diag_table` file, along with the `diag_table_source.yaml` configura
 
 The run length, or model duration, can be reduced to minimise resource consumption when debugging and return faster feedback on changes.
 
-The run length and restart period are controlled by a set of parameters in the `CLOCK_attributes` section of the `nuopc.runconfig` file:
+The run length is set by `stop_option` and `stop_n` in the `CLOCK_attributes` section of the `nuopc.runconfig` file:
 
     CLOCK_attributes::
-    ﻿     ...
-    ﻿     restart_n = 1
-         restart_option = nyears
-         ...
-         stop_n = 1
-         stop_option = nyears
-         ...
-
-The run length is controlled  by `stop_option` and `stop_n`.<br>
-Common options for `stop_option` are `ndays`, `nmonths` and `nyears`. `stop_n` provides the numerical count for `stop_option`.
-
-The restart period is controlled by `restart_option` and `restart_n`, which set *how often* restart files are written.<br>
-!!! tip
-    To be able to resume each run from a previous state, the model must save restart files at the end of each run. To achieve this, the `restart_*` fields should be set as a divisor of the time period defined by the `stop_*` values. For long and stable runs, disk usage can be reduced by pruning older restart files as a _payu_ post-processing step. For details, see [Pruning model restarts](/models/run_a_model/run_access-om3/#pruning-model-restarts).
-
-For example, to run a configuration for 2 months and write restart files at the end of the run, set the following in the `nuopc.runconfig` file:
-
-    CLOCK_attributes::
-    ﻿     ...
-    ﻿     restart_n = 2
-         restart_option = nmonths
          ...
          stop_n = 2
          stop_option = nmonths
          ...
+
+Common options for `stop_option` are `ndays`, `nmonths` and `nyears`. `stop_n` provides the numerical count for `stop_option`.
+
+Restart files are written at the end of every run (`write_restart_at_endofrun = .true.`), so changing the run length doesn't need any other changes. To write additional restarts during a run, set `restart_option` and `restart_n` (e.g. `restart_option = nmonths`, `restart_n = 3`).
+
+!!! note
+    In configurations from before December 2026, restarts are only written on the `restart_option`/`restart_n` schedule, so set these to the same values as `stop_option`/`stop_n`.
+
+!!! tip
+    For long and stable runs, disk usage can be reduced by pruning older restart files as a _payu_ post-processing step. For details, see [Pruning model restarts](/models/run_a_model/run_access-om3/#pruning-model-restarts).
 
 While the model run length can be shortened, it is recommended not to increase it.
 To run the model for longer than the default run length, conduct multiple runs, see 
