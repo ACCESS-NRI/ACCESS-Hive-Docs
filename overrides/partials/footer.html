@@ -20,18 +20,24 @@
 <footer class="md-footer">
   <!-- Add footer links here -->
   <div class="md-footer-meta md-typeset md-grid footer-links">
+    {# Loop over each top-level section of the navigation (Getting Started, Models, ...). #}
     {% for section in nav %}
+      {# Skip anything that is a single page with no items inside it. #}
       {% if section.children %}
+        {# Find the section's landing page (index.md) and store it as "index". #}
         {% set index = section.children | selectattr("is_index") | first %}
         <div>
+          {# Column heading: links to the landing page, or the first child if none exists. #}
           <h6><a href="{{ (index.url if index else section.children[0].url) | url }}">{{ section.title }}</a></h6>
           <ul class="no-bullets">
+            {# List the items in this section, skipping the landing page (already the heading). #}
             {% for item in section.children if not item.is_index %}
               {% if item.children %}
-                {# nested section: link to its landing page or first page #}
+                {# Sub-section (e.g. "ACCESS Models"): link to its landing page or first page. #}
                 {% set sub = item.children | selectattr("is_index") | first %}
                 <li><a href="{{ (sub.url if sub else item.children[0].url) | url }}">{{ item.title }}</a></li>
               {% else %}
+                {# Normal page or external link. External links open in a new tab. #}
                 <li><a href="{{ item.url | url }}"{% if item.is_link %} target="_blank" rel="noopener"{% endif %}>{{ item.title }}</a></li>
               {% endif %}
             {% endfor %}
