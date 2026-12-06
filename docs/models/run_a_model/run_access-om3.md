@@ -363,7 +363,7 @@ Common options for `stop_option` are `ndays`, `nmonths` and `nyears`. `stop_n` p
 Restart files are written at the end of every run (`write_restart_at_endofrun = .true.`), so changing the run length doesn't need any other changes. To write additional restarts during a run, set `restart_option` and `restart_n` (e.g. `restart_option = nmonths`, `restart_n = 3`).
 
 !!! note
-    In configurations from before December 2026, restarts are only written on the `restart_option`/`restart_n` schedule, so set these to the same values as `stop_option`/`stop_n`.
+    In configurations from before December 2026, restarts are only written on the `restart_option`/`restart_n` schedule, so set these to the same values as `stop_option`/`stop_n`. Impacted configurations do not have `write_restart_at_endofrun = .true.` in the `nuopc.runconfig` file.
 
 !!! tip
     For long and stable runs, disk usage can be reduced by pruning older restart files as a _payu_ post-processing step. For details, see [Pruning model restarts](#pruning-model-restarts).
