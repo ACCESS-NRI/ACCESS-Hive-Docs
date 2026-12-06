@@ -366,7 +366,7 @@ Restart files are written at the end of every run (`write_restart_at_endofrun = 
     In configurations from before December 2026, restarts are only written on the `restart_option`/`restart_n` schedule, so set these to the same values as `stop_option`/`stop_n`.
 
 !!! tip
-    For long and stable runs, disk usage can be reduced by pruning older restart files as a _payu_ post-processing step. For details, see [Pruning model restarts](/models/run_a_model/run_access-om3/#pruning-model-restarts).
+    For long and stable runs, disk usage can be reduced by pruning older restart files as a _payu_ post-processing step. For details, see [Pruning model restarts](#pruning-model-restarts).
 
 While the model run length can be shortened, it is recommended not to increase it.
 To run the model for longer than the default run length, conduct multiple runs, see 
