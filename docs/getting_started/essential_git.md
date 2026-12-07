@@ -528,11 +528,20 @@ git switch main
 git merge feature-branch
 ```
 
-If Git cannot combine the changes automatically, it will report a merge conflict. Resolve the conflicting files, stage them, and complete the merge:
+If Git cannot combine the changes automatically, it will report a merge conflict. Resolve the affected files and stage them:
 
 ```
 git add <resolved-file>
-git commit
+```
+
+Then, continue:
+```
+git merge --continue
+```
+
+While in a merge-conflict state, to cancel the merge and return to the state before it started:
+```
+git merge --abort
 ```
 
 ---
