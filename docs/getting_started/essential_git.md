@@ -735,6 +735,8 @@ git fetch origin
 git reset --hard origin/<branch>
 ```
 
+---
+
 ### Git restore
 
 The `git restore` command restores file contents or removes changes from the staging area without moving the current branch or rewriting commit history.
@@ -767,8 +769,10 @@ git restore --source=<commit> <file>
 
 This updates the file in your working tree without changing the current branch's history. Review and stage the changes if you want to commit them.
 
-!!! danger "Discarding local changes"
-Restoring file contents can overwrite uncommitted edits. Use `git diff` to review your changes first and save anything you want to keep. Using `git restore --staged` alone does not discard edits in your working tree.
+??? danger "Discarding local changes"
+    Restoring file contents can overwrite uncommitted edits. Use `git diff` to review your changes first and save anything you want to keep. Using `git restore --staged` alone does not discard edits in your working tree.
+
+---
 
 ### Git revert
 
@@ -808,8 +812,8 @@ To cancel an in-progress revert:
 git revert --abort
 ```
 
-!!! note
-Reverting a merge commit requires choosing which parent to treat as the mainline using `-m`. See the [official Git revert manual](https://git-scm.com/docs/git-revert) before reverting a merge commit.
+??? tip "Reverting a merge commit"
+    Reverting a merge commit requires choosing which parent to treat as the mainline using `-m`. See the [official Git revert manual](https://git-scm.com/docs/git-revert) before reverting a merge commit.
 
 ### Reset, restore or revert?
 
@@ -825,25 +829,25 @@ Reverting a merge commit requires choosing which parent to treat as the mainline
     - [Official Git Manual](https://git-scm.com/docs/user-manual)
 </custom-references>
 
-_[HEAD]: Git's reference to the commit you currently have checked out, usually through your current branch.
-_[remote]: Another Git repository that your local repository knows about, often hosted on GitHub.
-_[origin]: The usual name Git gives the remote when you clone a repository.
-_[upstream branch]: The branch your local branch is set up to follow, usually a branch on the remote repository.
-_[remote-tracking branch]: Your local Git record of where a remote branch was the last time Git updated that information.
-_[remote-tracking branches]: Local Git records of where remote branches were when Git last updated that information.
-_[working tree]: The files you can see and edit in your local repository.
-_[staging area]: The place where Git collects the changes you want to include in your next commit.
-_[staged changes]: Changes you have selected to include in your next commit.
-_[unstaged changes]: Changes to tracked files that you have not yet selected for your next commit.
-_[commit hash]: A unique ID that Git uses to identify a commit.
-_[Git reference]: A name or label that points to a commit or another Git object.
-_[tag]: A label that usually marks a particular commit, such as a software release.
-_[diverged]: Both branches have commits that the other branch does not have.
-_[merge commit]: A commit that joins two or more lines of development.
-_[merge conflict]: Git cannot combine changes automatically and needs you to decide what to keep.
-_[merge conflicts]: Changes that Git cannot combine automatically and needs you to resolve.
-_[tracked files]: Files that Git already knows about and monitors for changes.
-_[untracked files]: Files that Git does not yet track.
-_[Untracked files]: Files that Git does not yet track.
-_[fast-forward]: Moving a branch forward to a newer commit without creating a merge commit.
-_[linear history]: A sequence of commits that follows a single line, without branching merge commits.
+*[HEAD]: Git's reference to the commit you currently have checked out, usually through your current branch.
+*[remote]: Another Git repository that your local repository knows about, often hosted on GitHub.
+*[origin]: The usual name Git gives the remote when you clone a repository.
+*[upstream branch]: The branch your local branch is set up to follow, usually a branch on the remote repository.
+*[remote-tracking branch]: Your local Git record of where a remote branch was the last time Git updated that information.
+*[remote-tracking branches]: Local Git records of where remote branches were when Git last updated that information.
+*[working tree]: The files you can see and edit in your local repository.
+*[staging area]: The place where Git collects the changes you want to include in your next commit.
+*[staged changes]: Changes you have selected to include in your next commit.
+*[unstaged changes]: Changes to tracked files that you have not yet selected for your next commit.
+*[commit hash]: A unique ID that Git uses to identify a commit.
+*[Git reference]: A name or label that points to a commit or another Git object.
+*[tag]: A label that usually marks a particular commit, such as a software release.
+*[diverged]: Both branches have commits that the other branch does not have.
+*[merge commit]: A commit that joins two or more lines of development.
+*[merge conflict]: Git cannot combine changes automatically and needs you to decide what to keep.
+*[merge conflicts]: Changes that Git cannot combine automatically and needs you to resolve.
+*[tracked files]: Files that Git already knows about and monitors for changes.
+*[untracked files]: Files that Git does not yet track.
+*[Untracked files]: Files that Git does not yet track.
+*[fast-forward]: Moving a branch forward to a newer commit without creating a merge commit.
+*[linear history]: A sequence of commits that follows a single line, without branching merge commits.
