@@ -435,6 +435,8 @@ The `git branch` command lists, creates or manages branches without switching to
 
 Use `git switch` to move to a different branch.
 
+---
+
 ### Git switch
 
 Git switch allows us to switch the HEAD to a different branch.
@@ -469,6 +471,8 @@ If this branch only exists on the remote directory but not locally, please use:
 ```
 git switch --track origin/<existing_branch>
 ```
+
+---
 
 ### Git merge
 
@@ -523,6 +527,8 @@ git add <resolved-file>
 git commit
 ```
 
+---
+
 ### Git rebase
 
 `git rebase` moves your branch commits so they are replayed on top of another branch. This can create a cleaner, more linear history.
@@ -551,6 +557,8 @@ gitGraph
     checkout feature
     commit id: "Commit E"
 ```
+
+---
 
 After rebase:
 
@@ -599,6 +607,8 @@ git rebase --abort
 
     - **Be careful when pushing rebased commits.** If your feature branch has already been pushed, you may need to update the remote branch using `git push --force-with-lease`. This checks whether the remote branch has changed unexpectedly before updating it, reducing the risk of overwriting someone else's work.
 
+---
+
 ## Temporarily save changes
 
 ### Git stash
@@ -617,9 +627,9 @@ Git stash works as a temporary save button. It lets us save changes that we are 
 
 To save our current changes in the stash, with a message to help us remember what they are:
 
-```
-git stash push -m "Message for myself Nov 13th"
-```
+<terminal-window>
+<terminal-line data="input">git stash push -m "Message for myself"</terminal-line>
+</terminal-window>
 
 Think of this as putting our changes into a virtual drawer and leaving a sticky note on it.
 By default, `git stash` saves changes to tracked files that are modified or deleted.
@@ -629,24 +639,24 @@ Untracked files are not included unless we explicitly ask Git to include them.
 
 To see all the stashes you have created:
 
-```
-git stash list
-```
+<terminal-window>
+<terminal-line data="input">git stash list</terminal-line>
+</terminal-window>
 
 We may see something like:
 
 ```
-stash@{0}: On main: WIP: Message for myself Nov 13th
+stash@{0}: On main: WIP: Message for myself
 stash@{1}: On dev: update documentation
 ```
 
 To check the content of one specific stash, for example, `{0}`:
 
-```
-git stash show -p stash@{0}
-```
+<terminal-window>
+<terminal-line data="input">git stash show -p stash@{0}</terminal-line>
+</terminal-window>
 
-{: .no-toc }
+---
 
 #### 3. Restore stashed changes {: .no-toc }
 
