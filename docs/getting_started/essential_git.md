@@ -464,25 +464,21 @@ Git switch allows us to switch the HEAD to a different branch.
 ##### Create a new branch {: .no-toc }
 
 To create a new branch that doesn't exist locally or on the remote repository:
-
-```
-git switch -c <new_branch_name> [<source_branch>]
-```
-
-This creates the new branch and switches to it.
-
-##### Switch to an existing branch {: .no-toc }
-
-To switch to a branch that already exists locally, simply use:
-
+To switch to a branch that already exists locally:
 ```
 git switch <existing_branch>
 ```
 
-If this branch only exists on the remote directory but not locally, please use:
-
+To create a new branch that doesn't exist locally:
 ```
-git switch --track origin/<existing_branch>
+git switch -c <new_branch_name> [<source_branch>]
+```
+This creates the new branch and switches to it.
+
+
+To create a local branch that tracks an existing remote branch:
+```
+git switch --track origin/<remote_branch>
 ```
 
 ---
