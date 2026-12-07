@@ -240,9 +240,11 @@ The `git status` command shows the current branch, staged changes, unstaged chan
 
 #### How to use {: .no-toc }
 
-```
-git status
-```
+<terminal-window>
+<terminal-line data="input">git status</terminal-line>
+</terminal-window>
+
+---
 
 ### Git log
 
