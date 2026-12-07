@@ -372,18 +372,22 @@ To fetch updates from the remote repository, simply run
 <terminal-line data="input">git fetch</terminal-line>
 </terminal-window>
 
-This assumes that you have only one _remote_. It is also a good practice to keep branches _pruned_. Use
+This assumes that you have only one _remote_. The full command uses an optional _remote_ and an optional _branch_:
+
+```
+git fetch [<remote>] [<branch>]
+```
+
+When a branch is deleted from the remote repository, Git may still retain a local reference to that branch. Use the `-p` (or `--prune`) flag to clean up these outdates references while fetching remote updates. 
 
 <terminal-window>
 <terminal-line data="input">git fetch -p</terminal-line>
 </terminal-window>
 
-to remove any remote-tracking references that no longer exist on the remote.
-The full command uses an optional _remote_ and an optional _branch_:
+??? tip "How pruning works"
+    For example, if `login-feature` has been deleted from the remote repository, `git fetch -p` removes it remote-tracking reference (`origin/login-feature`) from your local repository. 
 
-```
-git fetch [<remote>] [<branch>]
-```
+This does not delete your local branches or modify your working files. 
 
 ??? tip "How `git fetch` differs from `git pull`"
     Unlike `git pull`, `git fetch` does not merge or rebase changes into your current branch. This makes it useful when you want to inspect remote updates before integrating them in your local repository.
