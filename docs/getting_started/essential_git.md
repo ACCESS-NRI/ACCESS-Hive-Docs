@@ -404,7 +404,7 @@ The `git pull` command updates your remote-tracking branches _and_ updates the l
 - To update the local branch in your current workspace when there are no uncommitted changes or potential merge conflicts from the remote-tracking branch.
 - To update the local branch in your current workspace when you are prepared to resolve merge conflicts coming from the remote-tracking branch.
 
-#### Recommended usage {: .no-toc }
+#### How to use {: .no-toc }
 
 Update the currently checked-out local branch:
 
