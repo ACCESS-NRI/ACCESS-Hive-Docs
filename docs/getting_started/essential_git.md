@@ -604,13 +604,13 @@ If Git finds a conflict during the rebase, resolve the affected files and stage 
 git add <resolved-file>
 ```
 
-Then continue:
+Then, continue:
 
 ```
 git rebase --continue
 ```
 
-To cancel the rebase and return to the state before it started:
+While in a merge-conflict state, to cancel the rebase and return to the state before it started:
 
 ```
 git rebase --abort
@@ -622,7 +622,7 @@ git rebase --abort
 
     - **Rebase your own feature branches when appropriate.** It can help incorporate upstream changes and maintain a linear commit history.
 
-    - **Be careful when pushing rebased commits.** If your feature branch has already been pushed, you may need to update the remote branch using `git push --force-with-lease`. This checks whether the remote branch has changed unexpectedly before updating it, reducing the risk of overwriting someone else's work.
+    - **Be careful when pushing rebased commits.** If your feature branch has already been pushed, you will need to force-push your updates to the remote. Consider using `git push --force-with-lease` for this, as it checks whether the remote branch has changed unexpectedly before updating it, reducing the risk of overwriting someone else's work.
 
 ---
 
@@ -634,7 +634,7 @@ Git stash works as a temporary save button. It lets us save changes that we are 
 
 #### When to use {: .no-toc }
 
-- If working on one branch and needing to switch to another branch.
+- When we have local uncommitted changes and we need to switch to another branch.
 - To pull updates from the remote repository, when local changes are not ready to commit.
 - If working on the wrong branch, to move those changes to the correct branch.
 
@@ -772,11 +772,8 @@ To unstage a file without losing your edits:
 git restore --staged <file>
 ```
 
-To discard unstaged changes to a tracked file and restore its contents from the staging area:
+To discard unstaged changes to a tracked file:
 
-```bash
-git restore <file>
-```
 
 To restore a file from an earlier commit:
 
@@ -802,7 +799,7 @@ The `git revert` command undoes the changes introduced by an existing commit by 
 
 #### How to use {: .no-toc }
 
-Use `git log --oneline` to find the commit hash of the commit you want to undo. Make sure your working tree is clean, then run:
+Use [`git log`](#git-log) to find the commit hash of the commit you want to undo. Make sure your working tree is clean, then run:
 
 ```bash
 git revert <commit>
@@ -857,7 +854,7 @@ git revert --abort
 *[staged changes]: Changes you have selected to include in your next commit.
 *[unstaged changes]: Changes to tracked files that you have not yet selected for your next commit.
 *[commit hash]: A unique ID that Git uses to identify a commit.
-*[Git reference]: A name or label that points to a commit or another Git object.
+*[Git reference]: Usually a branch, tag or commit hash that points to a Git object.
 *[tag]: A label that usually marks a particular commit, such as a software release.
 *[diverged]: Both branches have commits that the other branch does not have.
 *[merge commit]: A commit that joins two or more lines of development.
