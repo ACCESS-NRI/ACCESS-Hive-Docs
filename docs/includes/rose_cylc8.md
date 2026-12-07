@@ -137,7 +137,7 @@ The log files are located under the `log/` and `work/` directories that can be a
 <!--start:cylc8-gadi-->
 You can run _Rose/Cylc_ either from a [_Gadi_ login node](#connect-via-gadi-login-node) or via an [ARE VDI session](#launch-are-vdi-desktop). 
 
-??? info "Connect via _Gadi_ login node"
+??? info "<span id="connect-via-gadi-login-node">Connect</span> via _Gadi_ login node"
 
     !!! note
 
@@ -147,7 +147,7 @@ You can run _Rose/Cylc_ either from a [_Gadi_ login node](#connect-via-gadi-logi
 
     Once you are connected, skip directly to [Set up a persistent session](#set-up-a-persistent-session).
 
-??? info "Connect via ARE VDI Desktop"
+??? info "<span id="launch-are-vdi-desktop">Connect</span> via ARE VDI Desktop"
 
     If you are not familiar with ARE, check out the [Getting Started on ARE](/getting_started/are) page.
 

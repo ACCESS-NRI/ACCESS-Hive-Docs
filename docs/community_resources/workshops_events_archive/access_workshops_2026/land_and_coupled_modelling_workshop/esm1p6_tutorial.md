@@ -52,7 +52,7 @@ ACCESS-ESM1.6 development used [ACCESS-ESM1.5](https://www.access-nri.org.au/mod
 
     - An iceberg spreading scheme has been added, where meltwater from the icesheets is distributed both around the coast, and according to a wider iceberg melt pattern.
 
-    - Released scientific configurations have been developed to match the [CMIP7 experiment protocols](https://wcrp-cmip.github.io/cmip7-guidance/docs/CMIP7/Experiment_set_up_and_Forcings), including updated atmospheric forcings.
+    - Released scientific configurations have been developed to match the [CMIP7 experiment protocols](https://wcrp-cmip.github.io/cmip7-guidance/latest/CMIP7/Experiment_set_up_and_Forcings), including updated atmospheric forcings.
 
     - Optimised for Gadi. While ESM1.6 is more computationally complex than ESM1.5, it runs roughly 25% faster.
 
