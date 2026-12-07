@@ -21,7 +21,7 @@
 
 ## About
 
-The instructions below outline how to run {{ model }} using ACCESS-NRI's software deployment pipeline, specifically designed to run on the [NCI](https://nci.org.au/about-us/who-we-are) supercomputer [_Gadi_](https://nci.org.au/our-systems/hpc-systems).
+The instructions below outline how to run {{ model }} using ACCESS-NRI's software deployment pipeline, specifically designed to run on the [NCI](https://nci.org.au/about-us/who-we-are) supercomputer [_Gadi_](https://nci.org.au/infrastructure/hpc-systems).
 
 If you are unsure whether {{ model }} is the right choice for your experiment, see the overview of [ACCESS Models](/models).
 
@@ -129,7 +129,7 @@ We recommend using the `gh` command-line interface to authenticate _GitHub_ from
     If you plan to modify the {{model}} source code, you must have your institutional email address linked to and verified on your _GitHub_ account. Follow [_GitHub_’s instructions](https://docs.github.com/en/account-and-profile/concepts/email-addresses) to set this up. 
 
 
-## Setup a persistent session
+## Set up a persistent session
 
 {% include-markdown "includes/persistent-sessions.md"
     start="<!--start:pers-session-about-->"
@@ -233,4 +233,4 @@ COMPUTE_PROJECT='rp23'
 
 ## Further Information
 
-See [{{ model }} configuration documentation](https://access-nri.github.io/access-am3-configs-doc/) for more detailed information about {{ model }} configurations.
+See [{{ model }} configuration documentation](https://access-am3-configs.access-hive.org.au/) for more detailed information about {{ model }} configurations.

@@ -55,4 +55,4 @@ Instructions to get started can be found in the repository [README](https://gith
 ### COSIMA cookbook
 
 The [COSIMA cookbook](https://cosima-recipes.readthedocs.io/en/latest/) has tutorials and recipes to help the community get started on writing their own recipes.
-See [this COSIMA cookbook page](/model_evaluation/evaluation_on_gadi/cosima) to get started.
+See [this COSIMA cookbook page](/model_evaluation/evaluation_on_gadi/recipes/cosima) to get started.

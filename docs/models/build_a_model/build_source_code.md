@@ -4,7 +4,7 @@
 {% set ACCESS_MODEL_URL = "https://github.com/ACCESS-NRI/ACCESS-OM3" %}
 {% set use_spack = "/getting_started/spack" %}
 [ACCESS models]: /models
-[model config]: models/access_models/access-om/#access-om3
+[model config]: /models/access_models/access-om/#access-om3
 [model component]: /models/model_components/ocean/#mom6
 [gadi]: https://opus.nci.org.au/display/Help/0.+Welcome+to+Gadi#id-0.WelcometoGadi-Overview
 [spack-configuration-scopes-documentation]: https://spack.readthedocs.io/en/latest/configuration.html#configuration-scopes

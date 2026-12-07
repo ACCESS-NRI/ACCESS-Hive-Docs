@@ -22,7 +22,7 @@ The UK Met Office [Unified Model (UM)](https://www.metoffice.gov.uk/research/app
 </div>
 <div tabcontentfor="um13" markdown>
 - [ACCESS-rAM3](/models/access_models/access-ram#access-ram3)
-- [ACCESS-AM3](models/access_models/access-am/#access-am3)
+- [ACCESS-AM3](/models/access_models/access-am/#access-am3)
 </div>
 
 Other ACCESS models used for weather simulations, not supported by ACCESS-NRI, use the UM. Examples are ACCESS-S and ACCESS-C developed by the [Bureau of Meteorology (BoM)](https://www.bom.gov.au/).
