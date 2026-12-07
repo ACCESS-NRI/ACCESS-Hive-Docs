@@ -256,9 +256,9 @@ Use `git log` to see the history of the repository.
 
 The basic command is
 
-```
-git log
-```
+<terminal-window>
+<terminal-line data="input">git log</terminal-line>
+</terminal-window>
 
 and you may add some optional flags such as `[<--oneline>]` for a compact summary and `[<--graph>]` to visualise branch history.
 
@@ -278,6 +278,8 @@ For example,
 </terminal-window>
 </div>
 
+---
+
 ### Git show
 
 The `git show` command lets you look into specific Git references.
@@ -290,13 +292,25 @@ The `git show` command lets you look into specific Git references.
 
 #### How to use {: .no-toc }
 
-The basic command to look into the commit for the current HEAD:
+To view the details of the current HEAD:
 
-You can also specify a single file after the Git reference, to see that file's version at that point in time:
+<terminal-window>
+<terminal-line data="input">git show</terminal-line>
+</terminal-window>
 
+To view the details of a specific Git reference (e.g. a commit, branch or tag):
+
+```bash
+git show <git-ref>
 ```
+
+To view the contents of a file at the specific commit: 
+
+```bash
 git show <git-ref>:<file-path>
 ```
+
+---
 
 ### Git diff
 
