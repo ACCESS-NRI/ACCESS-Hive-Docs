@@ -182,13 +182,15 @@ For example:
 
 To modify the most recent commit, use:
 
-```bash
-git commit --amend
-```
+<terminal-window>
+<terminal-line data="input">git commit --amend</terminal-line>
+</terminal-window>
 
-!!! warning
+??? warning "Amending commits rewrites history"
 
     Amending a commit rewrites its history. Avoid amending commits that other people are already working from.
+
+---
 
 ### Git push
 
@@ -221,6 +223,8 @@ git push -u origin <branch>
 ```
 
 The `-u` (or `--set-upstream`) option establishes a tracking relationship with the remote branch, allowing subsequent pushes and pulls without explicitly specifying the remote and branch.
+
+---
 
 ## Inspect your changes
 
