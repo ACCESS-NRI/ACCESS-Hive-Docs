@@ -623,70 +623,70 @@ Git stash works as a temporary save button. It lets us save changes that we are 
 
 #### How to use {: .no-toc }
 
-#### 1. Save changes {: .no-toc }
+??? tip "1. Save changes"
 
-To save our current changes in the stash, with a message to help us remember what they are:
+    To save our current changes in the stash, with a message to help us remember what they are:
 
-<terminal-window>
-<terminal-line data="input">git stash push -m "Message for myself"</terminal-line>
-</terminal-window>
+    <terminal-window>
+    <terminal-line data="input">git stash push -m "Message for myself"</terminal-line>
+    </terminal-window>
 
-Think of this as putting our changes into a virtual drawer and leaving a sticky note on it.
-By default, `git stash` saves changes to tracked files that are modified or deleted.
-Untracked files are not included unless we explicitly ask Git to include them.
+    Think of this as putting our changes into a virtual drawer and leaving a sticky note on it.
+    By default, `git stash` saves changes to tracked files that are modified or deleted.
+    Untracked files are not included unless we explicitly ask Git to include them.
 
-#### 2. List stashes {: .no-toc }
+??? tip "2. List stashes"
 
-To see all the stashes you have created:
+    To see all the stashes you have created:
 
-<terminal-window>
-<terminal-line data="input">git stash list</terminal-line>
-</terminal-window>
+    <terminal-window>
+    <terminal-line data="input">git stash list</terminal-line>
+    </terminal-window>
 
-We may see something like:
+    We may see something like:
 
-```
-stash@{0}: On main: WIP: Message for myself
-stash@{1}: On dev: update documentation
-```
+    ```
+    stash@{0}: On main: WIP: Message for myself
+    stash@{1}: On dev: update documentation
+    ```
 
-To check the content of one specific stash, for example, `{0}`:
+    To check the content of one specific stash, for example, `{0}`:
 
-<terminal-window>
-<terminal-line data="input">git stash show -p stash@{0}</terminal-line>
-</terminal-window>
+    <terminal-window>
+    <terminal-line data="input">git stash show -p stash@{0}</terminal-line>
+    </terminal-window>
+
+??? tip "3. Restore stashed changes"
+
+    To bring the changes from the most recent stash onto our current branch:
+
+    <terminal-window>
+    <terminal-line data="input">git stash pop</terminal-line>
+    </terminal-window>
+
+    or
+
+    <terminal-window>
+    <terminal-line data="input">git stash apply</terminal-line>
+    </terminal-window>
+
+    The latter command leaves a copy in the stash.
+
+??? tip "4. Clean up stash"
+
+    To delete a specific stash:
+
+    <terminal-window>
+    <terminal-line data="input">git stash drop stash@{0}</terminal-line>
+    </terminal-window>
+
+    Or to clean up all stashes:
+
+    <terminal-window>
+    <terminal-line data="input">git stash clear</terminal-line>
+    </terminal-window>
 
 ---
-
-#### 3. Restore stashed changes {: .no-toc }
-
-To bring the changes from the most recent stash onto our current branch:
-
-```
-git stash pop
-```
-
-or
-
-```
-git stash apply
-```
-
-The latter command leaves a copy in the stash.
-
-#### 4. Clean up stash {: .no-toc }
-
-To delete a specific stash:
-
-```
-git stash drop stash@{0}
-```
-
-Or to clean up all stashes:
-
-```
-git stash clear
-```
 
 ## Undo or reset changes
 
@@ -700,8 +700,8 @@ The `git reset` command can unstage changes or move the current branch to anothe
 - To unstage a file without losing your edits.
 - To undo local commits while keeping their changes.
 
-!!! warning
-This command is to be used carefully because it may delete the state of the current branch by changing its history and discarding uncommitted changes.
+??? warning "Before using `git reset`"
+    This command is to be used carefully because it may delete the state of the current branch by changing its history and discarding uncommitted changes.
 
 #### How to use {: .no-toc }
 
@@ -723,8 +723,10 @@ To undo the latest local commit and keep its changes unstaged:
 git reset --mixed HEAD~1
 ```
 
-!!! danger "Discarding local changes"
-git reset --hard discards uncommitted changes to tracked files and may remove untracked files that obstruct checkout. It can also remove local commits from the current branch's history. Check git status and git log, and preserve any work you need before proceeding.
+??? danger "Discarding local changes"
+    `git reset --hard` discards uncommitted changes to tracked files and may remove untracked files that obstruct checkout. It can also remove local commits from the current branch's history. Check git status and git log, and preserve any work you need before proceeding.
+
+    Check [`git status`](#git-status) and [`git log`](#git-log), and preserve any work you need before proceeding.
 
 To deliberately reset a local branch to the latest fetched state of a remote branch:
 
