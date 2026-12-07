@@ -9,10 +9,10 @@ In the ACCESS Community, you'll use Git for tasks such as running models with pa
 Designed for users with some familiarity with Git, it helps you find **which commands to use, when and how**.
 
 ??? note "Before running Git commands"
-    All the following commands, with the exception of `git clone`, are meant to be run from inside your local repository. The examples below use generic branch names such as `main` and `feature`. Replace these with the branch names used in your repository.
+All the following commands, with the exception of `git clone`, are meant to be run from inside your local repository. The examples below use generic branch names such as `main` and `feature`. Replace these with the branch names used in your repository.
 
 ??? info "How to read the command syntax"
-    Angle brackets, such as `<branch>`, indicate placeholders to replace with your own values. Square brackets, such as `[<remote>]` indicate optional arguments. Do not type the brackets.
+Angle brackets, such as `<branch>`, indicate placeholders to replace with your own values. Square brackets, such as `[<remote>]` indicate optional arguments. Do not type the brackets.
 
 ## Find the right Git command
 
@@ -103,7 +103,7 @@ git clone <url>
 ```
 
 ??? tip "Where to find the repository url?"
-    Navigate to the repository home page on GitHub, click the green **Code** button and copy the URL.
+Navigate to the repository home page on GitHub, click the green **Code** button and copy the URL.
 
 By default, Git creates a directory with the same name as the repository. To specify a different local directory, use:
 
@@ -118,6 +118,8 @@ For example:
         git clone https://github.com/ACCESS-NRI/ACCESS-Hive-Docs.git
     </terminal-line>
 </terminal-window>
+
+---
 
 ### Git add
 
@@ -139,19 +141,21 @@ git add <file>
 
 To stage all changes in the repository:
 
-```bash
-git add -A
-```
+<terminal-window>
+    <terminal-line data="input">git add -A</terminal-line>
+<terminal-window>
 
 To interactively select which changes to stage:
 
-```bash
-git add -p
-```
+<terminal-window>
+    <terminal-line data="input">git add -p</terminal-line>
+<terminal-window>
 
-!!! tip
+??? tip "Review your staged changes"
 
     Use [`git status`](#git-status) to check which changes have been staged, or [`git diff --staged`](#git-diff) to review the changes before committing.
+
+---
 
 ### Git commit
 
@@ -172,9 +176,9 @@ git commit -m "<message>"
 
 For example:
 
-```bash
-git commit -m "Update installation instructions"
-```
+<terminal-window>
+<terminal-line data="input">git commit -m "Update installation instructions"</terminal-line>
+</terminal-window>
 
 To modify the most recent commit, use:
 
