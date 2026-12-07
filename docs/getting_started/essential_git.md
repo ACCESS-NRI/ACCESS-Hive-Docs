@@ -362,7 +362,7 @@ The `git fetch` command downloads commits and updates remote-tracking branches w
 
 - At the beginning of your work or before switching branches.
 - When you want to inspect remote updates before integrating them in your local repository.
-- To update remote tracking branches when your local repository clone has become stale.
+- To update remote-tracking branches when your local repository clone has become out of date.
 
 #### How to use {: .no-toc }
 
