@@ -490,16 +490,16 @@ git switch --track origin/<remote_branch>
 ```mermaid
 %%{init: {"themeVariables": {"git0": "#0077CC", "git1": "#A5CD3A"}}}%%
 gitGraph
-    commit id: "A"
+    commit id: "Commit A"
     branch feature
-    commit id: "D"
+    commit id: "Commit D"
     checkout main
-    commit id: "B"
-    commit id: "C"
+    commit id: "Commit B"
+    commit id: "Commit C"
     checkout feature
-    commit id: "E"
+    commit id: "Commit E"
     checkout main
-    merge feature id: "M"
+    merge feature id: "Commit M (merge-commit)"
 ```
 
 #### When to use {: .no-toc }
