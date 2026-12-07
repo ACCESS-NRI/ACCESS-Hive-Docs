@@ -4,6 +4,8 @@
 
 Do you use Git but find it hard to remember which command to use? This guide is a quick reference for everyday Git workflows, including contributions to ACCESS-NRI repositories.
 
+In the ACCESS Community, you'll use Git for tasks such as running models with payu, modifying model source code and contributing to ACCESS documentation. 
+
 Designed for users with some familiarity with Git, it helps you find **which commands to use, when and how**.
 
 !!! note
