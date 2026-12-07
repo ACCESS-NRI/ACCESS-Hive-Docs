@@ -19,7 +19,7 @@ Use the diagram below to find commonly used Git commands by task.
 
 ```mermaid
 flowchart LR
-    A("What are you trying to do?")
+    A("<b>What are you trying to do?</b>")
 
     A --> B("🛠️ Setup & share changes")
     A --> C("🔍 Inspect your changes")
