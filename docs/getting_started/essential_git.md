@@ -278,6 +278,15 @@ For example,
 </terminal-window>
 </div>
 
+To inspect the changes made in each commit, including merge commits, use:
+
+<terminal-window>
+    <terminal-line data="input">git log -c</terminal-line>
+</terminal-window>
+
+??? note "Understanding combined diffs"
+    For merge commits, `-c` compares the merge result with all its parent commits at once. Only files that differ from all parents are included in the combined diff.
+
 ---
 
 ### Git show
