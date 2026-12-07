@@ -52,7 +52,7 @@ We begin by choosing the ACCESS model we'd like to develop, for example, `ACCESS
 ```bash
 git clone https://github.com/ACCESS-NRI/ACCESS-OM3.git
 cd ACCESS-OM3
-spack env activate -p ./
+spack env activate -p .
 ```
 
 <terminal-window>
@@ -65,7 +65,7 @@ spack env activate -p ./
     <terminal-line>Receiving objects: 100% (2161/2161), 537.50 KiB | 4.13 MiB/s, done.</terminal-line>
     <terminal-line>Resolving deltas: 100% (1483/1483), done.</terminal-line>
     <terminal-line data="input">cd ACCESS-OM3</terminal-line>
-    <terminal-line data="input" directory="~/ACCESS-OM3">spack env activate -p ./</terminal-line>
+    <terminal-line data="input" directory="~/ACCESS-OM3">spack env activate -p .</terminal-line>
     <terminal-line>remote: Enumerating objects: 3205, done.</terminal-line>
     <terminal-line>remote: Counting objects: 100% (3205/3205), done.</terminal-line>
     <terminal-line>remote: Compressing objects: 100% (1347/1347), done.</terminal-line>
