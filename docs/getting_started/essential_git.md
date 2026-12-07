@@ -341,6 +341,8 @@ git diff origin/main
 
 To only show the number of insertions and deletions per file:
 
+---
+
 ## Get remote changes
 
 ### Git fetch
@@ -357,15 +359,15 @@ The `git fetch` command downloads commits and updates remote-tracking branches w
 
 To fetch updates from the remote repository, simply run
 
-```
-git fetch
-```
+<terminal-window>
+<terminal-line data="input">git fetch</terminal-line>
+</terminal-window>
 
 This assumes that you have only one _remote_. It is also a good practice to keep branches _pruned_. Use
 
-```
-git fetch -p
-```
+<terminal-window>
+<terminal-line data="input">git fetch -p</terminal-line>
+</terminal-window>
 
 to remove any remote-tracking references that no longer exist on the remote.
 The full command uses an optional _remote_ and an optional _branch_:
@@ -374,8 +376,10 @@ The full command uses an optional _remote_ and an optional _branch_:
 git fetch [<remote>] [<branch>]
 ```
 
-!!! tip
-Unlike `git pull`, `git fetch` does not merge or rebase changes into your current branch. This makes it useful when you want to inspect remote updates before integrating them in your local repository.
+??? tip "How `git fetch` differs from `git pull`"
+    Unlike `git pull`, `git fetch` does not merge or rebase changes into your current branch. This makes it useful when you want to inspect remote updates before integrating them in your local repository.
+
+---
 
 ### Git pull
 
@@ -391,9 +395,9 @@ The `git pull` command updates your remote-tracking branches _and_ updates the l
 
 Update the currently checked-out local branch:
 
-```
-git pull
-```
+<terminal-window>
+<terminal-line data="input">git pull</terminal-line>
+</terminal-window>
 
 The full command also uses an optional _remote_ and an optional _branch_:
 
@@ -401,10 +405,12 @@ The full command also uses an optional _remote_ and an optional _branch_:
 git pull [<remote>] [<branch>]
 ```
 
-!!! Warning
-If your local and remote branches have diverged, `git pull` by default reports an error asking you to specify how to reconcile the divergent branches.
+??? warning "When local and remote branches have diverged"
+    If your local and remote branches have diverged (both contain commits that the other does not), `git pull` may report an error asking you to specify how to combine the changes.
 
-See [`git merge`](#git-merge) and [`git rebase`](#git-rebase) for more details.
+    See [`git merge`](#git-merge) and [`git rebase`](#git-rebase) for more details.
+
+---
 
 ## Work with branches
 
