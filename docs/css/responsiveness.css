@@ -142,3 +142,16 @@
     display: flex;
   }
 }
+
+/* Footer links responsiveness */
+@media (max-width: 600px) {
+  .md-footer-meta.md-typeset.md-grid.footer-links {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 400px) {
+  .md-footer-meta.md-typeset.md-grid.footer-links {
+    grid-template-columns: 1fr;
+  }
+}
