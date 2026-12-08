@@ -754,15 +754,21 @@ The `git reset` command can unstage changes or move the current branch to anothe
 
 For example, to undo the latest local commit but keep its changes staged:
 
-```
-git reset --soft HEAD~1
-```
+<terminal-window>
+    <terminal-line data="input">git reset --soft HEAD~1</terminal-line>
+</terminal-window>
 
 To undo the latest local commit and keep its changes unstaged:
 
-```
-git reset --mixed HEAD~1
-```
+<terminal-window>
+    <terminal-line data="input">git reset --mixed HEAD~1</terminal-line>
+</terminal-window>
+
+To undo the latest local commit and discard all local changes:
+
+<terminal-window>
+    <terminal-line data="input">git reset --hard HEAD~1</terminal-line>
+</terminal-window>
 
 ??? danger "Discarding local changes"
     `git reset --hard` discards uncommitted changes to tracked files and may remove untracked files that obstruct checkout. It can also remove local commits from the current branch's history. Check git status and git log, and preserve any work you need before proceeding.
