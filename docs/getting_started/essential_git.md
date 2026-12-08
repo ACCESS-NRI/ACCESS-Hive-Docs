@@ -675,6 +675,12 @@ Git stash works as a temporary save button. It lets us save changes that we are 
     By default, `git stash` saves changes to tracked files that are modified or deleted.
     Untracked files are not included unless we explicitly ask Git to include them.
 
+    To include untracked files in the stash, use the `--include-untracked` option: 
+
+    <terminal-window>
+    <terminal-line data="input">git stash push -m "Message for myself" --include-untracked</terminal-line>
+    </terminal-window>
+
 ??? tip "2. List stashes"
 
     To see all the stashes you have created:
