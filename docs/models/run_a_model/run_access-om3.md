@@ -67,7 +67,7 @@ Detailed documentation on the configurations can be found in the [{{ model }} co
     
     <terminal-window>
         <terminal-line data="input">payu --version</terminal-line>
-        <terminal-line lineDelay="1000">1.1.7</terminal-line>
+        <terminal-line lineDelay="1000">1.4.0</terminal-line>
     </terminal-window>
 
 ----------------------------------------------------------------------------------------
@@ -166,7 +166,7 @@ To change the run length, refer to [Change run length and restart period](#chang
     <terminal-line lineDelay=50>Loading exe manifest: manifests/exe.yaml</terminal-line>
     <terminal-line lineDelay=50>payu: Found modules in /opt/Modules/v4.3.0</terminal-line>
     <terminal-line lineDelay=50>
-        qsub -q normal -P tm70 -l walltime=02:00:00 -l ncpus=240 -l mem=960GB -l jobfs=10GB -N 25km_jra55do_ry -l wd -j n -v PAYU_PATH=/g/data/vk83/apps/base_conda/envs/payu-1.1.6/bin,MODULESHOME=/opt/Modules/v4.3.0,MODULES_CMD=/opt/Modules/v4.3.0/libexec/modulecmd.tcl,MODULEPATH=/g/data/vk83/modules:/etc/scl/modulefiles:/opt/Modules/modulefiles:/opt/Modules/v4.3.0/modulefiles:/apps/Modules/modulefiles -l storage=gdata/tm70+gdata/vk83 -- /g/data/vk83/./apps/conda_scripts/payu-1.1.6.d/bin/python /g/data/vk83/apps/base_conda/envs/payu-1.1.6/bin/payu-run
+        qsub -q normalsr -P tm70 -l walltime=6:00:00 -l ncpus=2704 -l mem=13000GB -l jobfs=10GB -N 25km_jra_ryf -l wd -j n -v PAYU_PATH=/g/data/vk83/apps/base_conda/envs/payu-1.4.0/bin,MODULESHOME=/opt/Modules/v4.3.0,MODULES_CMD=/opt/Modules/v4.3.0/libexec/modulecmd.tcl,MODULEPATH=/g/data/vk83/modules:/etc/scl/modulefiles:/opt/Modules/modulefiles:/opt/Modules/v4.3.0/modulefiles:/apps/Modules/modulefiles -l storage=gdata/tm70+gdata/vk83 -- /g/data/vk83/./apps/conda_scripts/payu-1.4.0.d/bin/python /g/data/vk83/apps/base_conda/envs/payu-1.4.0/bin/payu-run
     </terminal-line>
     <terminal-line lineDelay=50>&lt;job-ID&gt;.gadi-pbs</job-ID>></terminal-line>
 </terminal-window>
@@ -205,7 +205,7 @@ qstat
     <terminal-line linedelay=0 class="keep-blanks">&lt;job-ID&gt;.gadi-pbs      &lt;other-job-name&gt; &lt;\$USER&gt;           &lt;time&gt;   R normal-exec</terminal-line>
 </terminal-window>
 
-The default name of your job is determined by the `jobname` in the [PBS resources section](#modify-pbs-resources) of the `config.yaml` file (for [this](https://github.com/ACCESS-NRI/access-om3-configs/blob/release-MC_25km_jra_ryf/config.yaml) configuration it is `025km_jra55do_ryf`).
+The default name of your job is determined by the `jobname` in the [PBS resources section](#modify-pbs-resources) of the `config.yaml` file (for [this](https://github.com/ACCESS-NRI/access-om3-configs/blob/release-MC_25km_jra_ryf/config.yaml) configuration it is `25km_jra_ryf`).
 
 _S_ indicates the status of your run, where:
 
@@ -482,12 +482,12 @@ If the model configuration has been altered and the experiment needs: more time 
 # Force payu to always find, and save, files in this scratch project directory
 # shortpath: /scratch/PROJECT_CODE
 
-queue: normal
-ncpus: 240
+queue: normalsr
+ncpus: 2704
 jobfs: 10GB
-mem: 960GB
-
-walltime: 02:00:00
+mem: 13000GB
+walltime: 6:00:00
+jobname: 25km_jra_ryf
 ```
 
 These lines can be edited to change the [PBS directives](https://opus.nci.org.au/display/Help/PBS+Directives+Explained) for the [PBS job][PBS job].
@@ -518,11 +518,12 @@ This feature is controlled by the following section in the `config.yaml` file:
 # Sync options for automatically copying data from ephemeral scratch space to 
 # longer term storage
 sync:
-    enable: False # set path below and change to true
-    restart: True
-    path: none # Set to location on /g/data or a remote server and path (rsync syntax)
+    enable: False   # set path below and change to true
+    base_path: null # Set to location on /g/data (e.g. /g/data/PROJECT/USER/)
+    restarts: True
+    exclude_uncollated: False
 ```
-To enable syncing, change `enable` to `True`, and set `path` to a location on `/g/data`, where _payu_ will copy output and restart folders. A sensible `path` could be: `/g/data/$PROJECT/$USER/{{ model }}/experiment_name/`.
+To enable syncing, change `enable` to `True`, and set `base_path` to a location on `/g/data`. _Payu_ adds the experiment name to this path and copies output and restart folders to `<base_path>/<experiment_name>/`. A sensible `base_path` could be: `/g/data/$PROJECT/$USER/{{ model }}/`.
 
 
 ### Pruning model restarts
