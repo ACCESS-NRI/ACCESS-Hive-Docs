@@ -276,7 +276,6 @@ This command will:
     <terminal-line>Setting up access-om3</terminal-line>
     <terminal-line>Checking exe and input manifests</terminal-line>
     <terminal-line>Writing manifests/restart.yaml</terminal-line>
-    <terminal-line>/usr/bin/bash /g/data/vk83/apps/om3-scripts/payu_config/setup.sh</terminal-line>
 </terminal-window>
 
 This can help to isolate issues such as permissions problems accessing files and directories, missing files or malformed/incorrect paths.
@@ -451,7 +450,7 @@ runSeq::
   @900        # <-- coupling time-step in seconds (here, 900 s = 15 minutes)
 ```
 
-Here is an [example](https://github.com/ACCESS-NRI/access-om3-configs/blob/1670dc42c479e5a960cd674fc014c4477b719805/nuopc.runseq#L2). To change the coupling time-step, edit this value. 
+Here is an [example](https://github.com/ACCESS-NRI/access-om3-configs/blob/release-MC_25km_jra_ryf-2.0-beta/nuopc.runseq#L2). To change the coupling time-step, edit this value. 
 
 #### Change the MOM6 time-steps
 
@@ -570,21 +569,24 @@ Information on how these files are generated can be found in the [{{ model }} co
 
     ```yaml
     model: access-om3
-
     exe: access-om3-MOM6-CICE6
     input:
-        - /g/data/vk83/prerelease/configurations/inputs/access-om3/cice/grids/global.25km/2025.02.17/kmt.nc
-        - /g/data/vk83/prerelease/configurations/inputs/access-om3/mom/grids/mosaic/global.25km/2025.01.30/ocean_hgrid.nc
-        - /g/data/vk83/prerelease/configurations/inputs/access-om3/mom/grids/vertical/global.25km/2025.03.12/ocean_vgrid.nc
-        - /g/data/vk83/prerelease/configurations/inputs/access-om3/mom/initial_conditions/global.25km/2025.03.19/ocean_temp_salt.res.nc
-        - /g/data/vk83/prerelease/configurations/inputs/access-om3/mom/surface_salt_restoring/global.25km/2025.01.30/salt_sfc_restore.nc
-        - /g/data/vk83/prerelease/configurations/inputs/access-om3/share/grids/global.25km/2025.02.17/topog.nc
-        - /g/data/vk83/prerelease/configurations/inputs/access-om3/share/meshes/global.25km/2025.02.17/access-om3-25km-ESMFmesh.nc
-        - /g/data/vk83/prerelease/configurations/inputs/access-om3/share/meshes/global.25km/2025.02.17/access-om3-25km-nomask-ESMFmesh.nc
-        - /g/data/vk83/configurations/inputs/access-om3/share/meshes/share/2024.09.16/JRA55do-datm-ESMFmesh.nc
-        - /g/data/vk83/configurations/inputs/access-om3/share/meshes/share/2024.09.16/JRA55do-drof-ESMFmesh.nc
-        - /g/data/vk83/prerelease/configurations/inputs/access-om3/cmeps/remap_weights/global.25km/2025.02.17/access-om3-25km-rof-remap-weights.nc
-        - /g/data/vk83/experiments/inputs/JRA-55/RYF/v1-4/data
+        - /g/data/vk83/configurations/inputs/access-om3/cice/grids/global.25km/2026.06.11/kmt.nc
+        - /g/data/vk83/configurations/inputs/access-om3/share/grids/global.25km/2026.06.11/ocean_hgrid.nc
+        - /g/data/vk83/configurations/inputs/access-om3/mom/grids/vertical/global.25km/2026.03.16/ocean_vgrid.nc
+        - /g/data/vk83/configurations/inputs/access-om3/mom/initial_conditions/global.25km/2026.06.11/woa23_ts_01_mom.nc
+        - /g/data/vk83/configurations/inputs/access-om3/mom/surface_salt_restoring/global.25km/2026.06.12/salt_sfc_restore.nc
+        - /g/data/vk83/configurations/inputs/access-om3/mom/tidal_external_files/global.25km/2026.06.11/bottom_roughness.nc
+        - /g/data/vk83/configurations/inputs/access-om3/mom/tidal_external_files/global.25km/2026.06.11/tideamp.nc
+        - /g/data/vk83/configurations/inputs/access-om3/share/grids/global.25km/2026.06.11/topog.nc
+        - /g/data/vk83/configurations/inputs/access-om3/mom/chlorophyll/global.25km/2026.06.11/chl_globcolour_monthly_clim.nc
+        - /g/data/vk83/configurations/inputs/access-om3/share/meshes/global.25km/2026.06.11/access-om3-25km-ESMFmesh.nc
+        - /g/data/vk83/configurations/inputs/access-om3/share/meshes/global.25km/2026.06.11/access-om3-25km-nomask-ESMFmesh.nc
+        - /g/data/vk83/configurations/inputs/access-om3/share/meshes/share/2026.01.21/JRA55do-datm-ESMFmesh.nc
+        - /g/data/vk83/configurations/inputs/access-om3/share/meshes/share/2026.01.21/JRA55do-drof-ESMFmesh.nc
+        - /g/data/vk83/configurations/inputs/access-om3/cmeps/remap_weights/global.25km/2026.06.11/access-om3-25km-rof-remap-weights.nc
+        - /g/data/vk83/configurations/inputs/access-om3/cmeps/rofi_pattern/global.25km/2026.06.11/access-om3-25km-rofi-climatology.nc
+        - /g/data/vk83/configurations/inputs/JRA-55/RYF/v1-6/2026.04.15
     ```
 
 #### Runlog {: .no-toc }
@@ -600,13 +602,11 @@ When `runlog` is set to `true`, this information is commited to the `git` histor
 
 ```yaml
 userscripts:
-    setup: /usr/bin/bash /g/data/vk83/apps/om3-scripts/payu_config/setup.sh
     archive: /usr/bin/bash /g/data/vk83/apps/om3-scripts/payu_config/archive.sh
 ```
 
 Can specify run scripts or subcommands to be run at various stages of a _payu_ submission.
 
-- `setup` gets called if after model setup, but prior to model execution.
 - `archive` gets called after the model execution, but prior to model output archive.
   
 For more information about specific `userscripts` fields, check the relevant section of [_payu_ Configuration Settings documentation](https://payu.readthedocs.io/en/stable/usage.html#postprocessing).
