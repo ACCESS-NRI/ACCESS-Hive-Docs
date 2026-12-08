@@ -678,7 +678,7 @@ Git stash works as a temporary save button. It lets us save changes that we are 
     To include untracked files in the stash, use the `--include-untracked` option: 
 
     <terminal-window>
-    <terminal-line data="input">git stash push -m "Message for myself" --include-untracked</terminal-line>
+    <terminal-line data="input">git stash push -m "Message for myself with untracked files" --include-untracked</terminal-line>
     </terminal-window>
 
 ??? tip "2. List stashes"
@@ -687,7 +687,7 @@ Git stash works as a temporary save button. It lets us save changes that we are 
 
     <terminal-window>
     <terminal-line data="input">git stash list</terminal-line>
-    <terminal-line>stash@{0}: WIP on main: &lt;commit&gt; Message for myself Nov 13th</terminal-line>
+    <terminal-line>stash@{0}: WIP on main: &lt;commit&gt; Message for myself</terminal-line>
     <terminal-line>stash@{1}: WIP on main: &lt;commit&gt; Message for myself with untracked files included</terminal-line>
     </terminal-window>
 
