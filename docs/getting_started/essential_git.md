@@ -665,7 +665,7 @@ Git stash works as a temporary save button. It lets us save changes that we are 
 
 ??? tip "1. Save changes"
 
-    To save our current changes in the stash, with a message to help us remember what they are:
+    To save current changes to tracked files in the stash, with a message to help us remember what they are:
 
     <terminal-window>
     <terminal-line data="input">git stash push -m "Message for myself"</terminal-line>
