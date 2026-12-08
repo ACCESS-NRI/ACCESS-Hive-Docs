@@ -435,7 +435,7 @@ For an experiment failing unexpectedly with numerical errors, reducing the model
 
     Reducing these time-steps has a knock-on effect on the CICE6 thermodynamic (`dt`) and the actual barotropic time-steps. In CICE6, `dt` is set directly to the coupling time-step. In our configurations, the barotropic time-step is calculated internally by MOM6 rather than set directly and it is recalculated every baroclinic time-step. A shorter baroclinic time-step means the barotropic time-step is recalculated more often — likely resulting in a shorter barotropic time-step when conditions are close to a stability margin.
 
-    The time-step must be chosen such that `DT_THERM` (the MOM6 tracer/thermodynamic time-step) is an integer multiple of the chosen time-step.
+    The coupling time-step and baroclinic time-step must be chosen such that `DT_THERM` (the MOM6 tracer/thermodynamic time-step) is an integer multiple of the chosen time-step.
 
 Practically, a common workflow is to halve the coupling and baroclinic time-steps:
 
