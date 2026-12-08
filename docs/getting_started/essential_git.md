@@ -508,9 +508,8 @@ gitGraph
 
 #### When to use {: .no-toc }
 
-- To combine completed work from another branch.
-- When preserving the existing branch history is useful.
-- When working on a shared branch where rewriting existing commits should be avoided.
+- To bring changes from another branch into your current branch. 
+- To combine changes without rewriting existing commits. 
 
 #### How to use {: .no-toc }
 
