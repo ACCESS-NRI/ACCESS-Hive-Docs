@@ -378,7 +378,7 @@ This assumes that you have only one _remote_. The full command uses an optional 
 git fetch [<remote>] [<branch>]
 ```
 
-When a branch is deleted from the remote repository, Git may still retain a local reference to that branch. Use the `-p` (or `--prune`) flag to clean up these outdates references while fetching remote updates. 
+When a branch is deleted from the remote repository, Git may still retain a local reference to that branch. Use the `-p` (or `--prune`) flag to clean up these outdated references while fetching remote updates. 
 
 <terminal-window>
 <terminal-line data="input">git fetch -p</terminal-line>
