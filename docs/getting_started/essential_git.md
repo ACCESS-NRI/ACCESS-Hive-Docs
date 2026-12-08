@@ -687,14 +687,9 @@ Git stash works as a temporary save button. It lets us save changes that we are 
 
     <terminal-window>
     <terminal-line data="input">git stash list</terminal-line>
+    <terminal-line>stash@{0}: WIP on main: &lt;commit&gt; Message for myself Nov 13th</terminal-line>
+    <terminal-line>stash@{1}: WIP on main: &lt;commit&gt; Message for myself with untracked files included</terminal-line>
     </terminal-window>
-
-    We may see something like:
-
-    ```
-    stash@{0}: On main: WIP: Message for myself
-    stash@{1}: On dev: update documentation
-    ```
 
     To check the content of one specific stash, for example, `{0}`:
 
