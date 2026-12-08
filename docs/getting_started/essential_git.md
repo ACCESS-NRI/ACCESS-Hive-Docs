@@ -1,3 +1,26 @@
+*[HEAD]: Git's reference to the commit you currently have checked out, usually through your current branch.
+*[remote]: Another Git repository that your local repository knows about, often hosted on GitHub.
+*[origin]: The usual name Git gives the remote when you clone a repository.
+*[upstream branch]: The branch your local branch is set up to follow, usually a branch on the remote repository.
+*[remote-tracking branch]: Your local Git record of where a remote branch was the last time Git updated that information.
+*[remote-tracking branches]: Local Git records of where remote branches were when Git last updated that information.
+*[working tree]: The files you can see and edit in your local repository.
+*[staging area]: The place where Git collects the changes you want to include in your next commit.
+*[staged changes]: Changes you have selected to include in your next commit.
+*[unstaged changes]: Changes to tracked files that you have not yet selected for your next commit.
+*[commit hash]: A unique ID that Git uses to identify a commit.
+*[Git reference]: Usually a branch, tag or commit hash that points to a Git object.
+*[tag]: A label that usually marks a particular commit, such as a software release.
+*[diverged]: Both branches have commits that the other branch does not have.
+*[merge commit]: A commit that joins two or more lines of development.
+*[merge conflict]: Git cannot combine changes automatically and needs you to decide what to keep.
+*[merge conflicts]: Changes that Git cannot combine automatically and needs you to resolve.
+*[tracked files]: Files that Git already knows about and monitors for changes.
+*[untracked files]: Files that Git does not yet track.
+*[Untracked files]: Files that Git does not yet track.
+*[fast-forward]: Moving a branch forward to a newer commit without creating a merge commit.
+*[linear history]: A sequence of commits that follows a single line, without branching merge commits.
+
 # Essential Git Commands
 
 ## Introduction
@@ -842,26 +865,3 @@ git revert --abort
 <custom-references>
     - [Official Git Manual](https://git-scm.com/docs/user-manual)
 </custom-references>
-
-*[HEAD]: Git's reference to the commit you currently have checked out, usually through your current branch.
-*[remote]: Another Git repository that your local repository knows about, often hosted on GitHub.
-*[origin]: The usual name Git gives the remote when you clone a repository.
-*[upstream branch]: The branch your local branch is set up to follow, usually a branch on the remote repository.
-*[remote-tracking branch]: Your local Git record of where a remote branch was the last time Git updated that information.
-*[remote-tracking branches]: Local Git records of where remote branches were when Git last updated that information.
-*[working tree]: The files you can see and edit in your local repository.
-*[staging area]: The place where Git collects the changes you want to include in your next commit.
-*[staged changes]: Changes you have selected to include in your next commit.
-*[unstaged changes]: Changes to tracked files that you have not yet selected for your next commit.
-*[commit hash]: A unique ID that Git uses to identify a commit.
-*[Git reference]: Usually a branch, tag or commit hash that points to a Git object.
-*[tag]: A label that usually marks a particular commit, such as a software release.
-*[diverged]: Both branches have commits that the other branch does not have.
-*[merge commit]: A commit that joins two or more lines of development.
-*[merge conflict]: Git cannot combine changes automatically and needs you to decide what to keep.
-*[merge conflicts]: Changes that Git cannot combine automatically and needs you to resolve.
-*[tracked files]: Files that Git already knows about and monitors for changes.
-*[untracked files]: Files that Git does not yet track.
-*[Untracked files]: Files that Git does not yet track.
-*[fast-forward]: Moving a branch forward to a newer commit without creating a merge commit.
-*[linear history]: A sequence of commits that follows a single line, without branching merge commits.
