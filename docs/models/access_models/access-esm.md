@@ -46,7 +46,7 @@ Details on the forcings and parameters used in the supported configurations are 
 
 ## ACCESS-ESM1.5
 
-[ACCESS-ESM1.5](https://www.publish.csiro.au/es/ES19035) [@Ziehn2020] is a fully-coupled climate model with land and ocean carbon cycle components. ACCESS-ESM1.5 was developed primarily to enable Australia to participate in the [CMIP6](https://wcrp-cmip.org/cmip6/) with an ESM version.
+[ACCESS-ESM1.5](https://doi.org/10.1071/ES19035) [@Ziehn2020] is a fully-coupled climate model with land and ocean carbon cycle components. ACCESS-ESM1.5 was developed primarily to enable Australia to participate in the [CMIP6](https://wcrp-cmip.org/cmip6/) with an ESM version.
 
 ACCESS-NRI has released [ACCESS-ESM1.5 configurations](https://github.com/ACCESS-NRI/access-esm1.5-configs) as an adaptation of those originally developed by [CSIRO](https://www.csiro.au/en/research/environmental-impacts/climate-change/climate-science-centre) and [CLEX CMS](https://github.com/coecms/access-esm).
 

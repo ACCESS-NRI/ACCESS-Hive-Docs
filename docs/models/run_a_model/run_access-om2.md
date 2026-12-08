@@ -116,7 +116,7 @@ as a new experiment branch (`-b expt`) to a directory named `1deg_jra55_ryf`.
 !!! tip
     _payu_ uses branches to differentiate between different experiments in the same local git repository.<br>
     For this reason, it is recommended to always set the cloned branch name (`expt` in the example above) to something meaningful for the planned experiment.<br>
-    For more information refer to this [payu tutorial](https://forum.access-hive.org.au/t/access-om2-payu-tutorial/1750#select-experiment-12).
+    For more information refer to this [payu tutorial](https://forum.access-hive.org.au/t/access-om2-payu-tutorial/1750).
 
 ----------------------------------------------------------------------------------------
 
@@ -233,7 +233,7 @@ qdel <job-ID>
 which kills the specified job without waiting for it to complete.
 
 !!! tip
-    If you started an {{ model }} run using the `-n` option (e.g., to [run the model for more than 5 years](#run-configuration-for-more-than-5-years)), but subsequently decide not to keep running after the current process completes, you can create a file called `stop_run` in the _control_ directory.<br>
+    If you started an {{ model }} run using the `-n` option, but subsequently decide not to keep running after the current process completes, you can create a file called `stop_run` in the _control_ directory.<br>
     This will prevent _payu_ from submitting another job.
 
 ### Error and output log files
@@ -601,7 +601,7 @@ A dictionary to run scripts or subcommands at various stages of a _payu_ submiss
 - `run` gets called after the model execution, but prior to model output archive.
 - `sync` gets called at the start of the sync pbs job. For more information refer to [Syncing output data](#syncing-output-data).
   
-For more information about specific `userscripts` fields, check the relevant section of [_payu_ Configuration Settings documentation](https://payu.readthedocs.io/en/latest/config.html#postprocessing).
+For more information about specific `userscripts` fields, check the relevant section of [_payu_ Configuration Settings documentation](https://payu.readthedocs.io/en/stable/usage.html#postprocessing).
 
 
 ### Edit a single {{ model }} component configuration
@@ -619,7 +619,7 @@ To customise {{ model }}'s build (for example to run {{ model }} with changes in
 ## Get Help
 
 If you have questions or need help regarding {{ model }}, consider creating a topic in the [COSIMA category of the ACCESS-Hive Forum](https://forum.access-hive.org.au/c/cosima/29).<br>
-For assistance on how to request help from ACCESS-NRI, follow the [guidelines on how to get help](/about/user_support/#still-need-help).
+For assistance on how to request help from ACCESS-NRI, follow the [User support guidelines](/about/user_support).
 
 <custom-references>
 - [https://cosima.org.au](https://cosima.org.au)

@@ -24,5 +24,5 @@ CICE versions currently used in ACCESS models are
 - [ACCESS-OM2](/models/access_models/access-om#access-om2)
 </div>
 <div tabcontentfor="cice6" markdown>
-- [ACCESS-OM3](/models/access_models/access-cm#access-om3)
+- [ACCESS-OM3](/models/access_models/access-om#access-om3)
 </div>

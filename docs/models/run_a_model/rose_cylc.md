@@ -237,7 +237,7 @@ There are two ways of getting a local copy of a configuration hosted on MOSRS:
 - [Local-only copy](#rosie-checkout)
 - [Local and remote copy (new remote configuration)](#rosie-copy)
 
-Both options use [Rosie](https://metomi.github.io/rose/doc/html/tutorial/rose/furthertopics/rosie) - a tool that uses [SVN](https://subversion.apache.org) to manage, develop, and collaborate on Rose modelling workflows. It is automatically available within the [_Rose_ setup](#rose).
+Both options use [Rosie](https://metomi.github.io/rose/doc/html/tutorial/rose/furthertopics/rosie) - a tool that uses [SVN](https://subversion.apache.org) to manage, develop, and collaborate on Rose modelling workflows. It is automatically available within the [_Rose_ setup](#set-up-rosecylc).
 
 If you're not sure which option to use, we recommend using the "local-only copy". The "remote and local copy" is best used if you plan to commit the suite back to the remote.
 
@@ -313,7 +313,7 @@ To run the configuration, execute the following commands:
 rose suite-run -C ~/roses/<suite-id>
 ```
 
-This launches the _Rose/Cylc_ configuration and opens the _Cylc_ GUI (if you are running on the login node and the GUI doesn't open, make sure you connected with [X11 forwarding](#x11-forwarding) enabled). The _Cylc_ GUI allows you to view and control the different tasks in the configuration as they run. The _Cylc_ GUI can be safely closed without impacting the model run. If you closed the GUI and want to re-open it, run:
+This launches the _Rose/Cylc_ configuration and opens the _Cylc_ GUI (if you are running on the login node and the GUI doesn't open, make sure you connected with [X11 forwarding](https://some-natalie.dev/blog/ssh-x11-forwarding/) enabled). The _Cylc_ GUI allows you to view and control the different tasks in the configuration as they run. The _Cylc_ GUI can be safely closed without impacting the model run. If you closed the GUI and want to re-open it, run:
 
 ```
 rose suite-gcontrol --name=<suite-id> &
@@ -326,7 +326,7 @@ By default, the configuration, log files and outputs are copied to `/scratch/<pr
 
 ## Edit the model configuration
 
-In general, the configurations of ACCESS models can be edited either by directly modifying the configuration files within the configuration directory, or by using the [_Rose_ GUI](#rosegui).
+In general, the configurations of ACCESS models can be edited either by directly modifying the configuration files within the configuration directory, or by using the [_Rose_ GUI](#rose-gui).
 
 ### Rose GUI
 

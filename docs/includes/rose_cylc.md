@@ -53,13 +53,13 @@ This configuration directory contains multiple subdirectories and files, includi
 <!--start:cylc-gadi-->
 You can run _Rose/Cylc_ either from a [_Gadi_ login node](#connect-via-gadi-login-node) or via an [ARE VDI session](#launch-are-vdi-desktop). 
 
-??? info "Connect via _Gadi_ login node"
+??? info "<span id="connect-via-gadi-login-node">Connect</span> via _Gadi_ login node"
 
     Follow the steps to [login to _Gadi_](/getting_started/set_up_nci_account/#login-to-gadi), making sure to enable [X11 forwarding](https://some-natalie.dev/blog/ssh-x11-forwarding/), for example by adding the -X option to the `ssh` command. This allows the _Rose_ and _Cylc_ GUIs to be launched on your local machine.
 
     Once you are connected, skip directly to [Set up a persistent session](#set-up-a-persistent-session).
 
-??? info "Connect via ARE VDI Desktop"
+??? info "<span id="launch-are-vdi-desktop">Connect</span> via ARE VDI Desktop"
 
     If you are not familiar with ARE, check out the [Getting Started on ARE](/getting_started/are) page.
 
@@ -174,7 +174,7 @@ There are two ways of getting a local copy of a configuration hosted on MOSRS:
 - [Local-only copy](#rosie-checkout)
 - [Local and remote copy (new remote configuration)](#rosie-copy)
 
-Both options use [Rosie](https://metomi.github.io/rose/doc/html/tutorial/rose/furthertopics/rosie) - a tool that uses [SVN](https://subversion.apache.org) to manage, develop, and collaborate on Rose modelling workflows. It is automatically available within the [_Rose_ setup](#rose).
+Both options use [Rosie](https://metomi.github.io/rose/doc/html/tutorial/rose/furthertopics/rosie) - a tool that uses [SVN](https://subversion.apache.org) to manage, develop, and collaborate on Rose modelling workflows. It is automatically available within the [_Rose_ setup](#set-up-rosecylc).
 
 If you're not sure which option to use, we recommend using the "local-only copy". The "remote and local copy" is best used if you plan to commit the suite back to the remote.
 
@@ -251,7 +251,7 @@ To run the configuration, execute the following commands:
 ```
 rose suite-run -C ~/roses/<suite-id>
 ```
-This launches the _Rose/Cylc_ configuration and opens the _Cylc_ GUI. If the GUI does not open when running on the login node, ensure you connected with [X11 forwarding](https://github.com/ACCESS-NRI/ACCESS-Hive-Docs/pull/1238/changes#x11-forwarding) enabled. The _Cylc_ GUI allows you to monitor and control tasks as they run and can be safely closed without affecting the model run. To reopen the GUI, run:
+This launches the _Rose/Cylc_ configuration and opens the _Cylc_ GUI. If the GUI does not open when running on the login node, ensure you connected with [X11 forwarding](https://some-natalie.dev/blog/ssh-x11-forwarding/) enabled. The _Cylc_ GUI allows you to monitor and control tasks as they run and can be safely closed without affecting the model run. To reopen the GUI, run:
 
 ```
 rose suite-gcontrol --name=<suite-id> &
@@ -264,7 +264,7 @@ By default, the configuration, log files and outputs are copied to `/scratch/<pr
 
 ## Edit the model configuration
 
-In general, the configurations of ACCESS models can be edited either by directly modifying the configuration files within the configuration directory, or by using the [_Rose_ GUI](#rosegui).
+In general, the configurations of ACCESS models can be edited either by directly modifying the configuration files within the configuration directory, or by using the [_Rose_ GUI](#rose-gui).
 
 ### Rose GUI
 

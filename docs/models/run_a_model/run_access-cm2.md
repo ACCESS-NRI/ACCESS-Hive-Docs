@@ -2,6 +2,7 @@
 {% set suite_id = "u-cy339" %}
 [PBS job]: https://opus.nci.org.au/display/Help/4.+PBS+Jobs
 [model components]: /models/access_models/access-cm/#model-components
+[help on forum]: /about/user_support/#getting-help-on-the-access-hive-forum
 
 # Run {{ model }}
 !!! danger
@@ -606,7 +607,7 @@ Files formatted as `<suite-name>a.xhist-<year><month><day>` contain metadata inf
 ### Update suites still relying on hh5
 !!! warning
     Some suites might still not work when ported this way.<br>
-    If you have a suite that was relying on `hh5` and, even after following the steps below, the run submission fails, consider [getting help on the Hive Forum](/about/user_support/ask_on_forum).
+    If you have a suite that was relying on `hh5` and, even after following the steps below, the run submission fails, consider [getting help on the Hive Forum](/about/user_support/#getting-help-on-the-access-hive-forum).
 
 Previously, the `hh5` NCI project hosted the Python environments and software often used within suites (e.g., `conda/analysis3` environments, `pythonlib/um2netcdf4` utility).<br>
 Due to `hh5` decommissioning, all references to `hh5` must be replaced with the project storing the updated versions of the environments and software. For suites derived from the example suite above (`{{ suite_id }}` ), the updated versions are stored in `xp65`.
@@ -636,7 +637,7 @@ Lines that you will likely need to replace include storage specification lines (
 ### Port suites from accessdev
 !!! warning
     Some suites might not be ported this way.<br>
-    If you have a suite that was running on _accessdev_ and even after following the steps below the run submission fails, consider [getting help on the Hive Forum](/about/user_support/ask_on_forum).
+    If you have a suite that was running on _accessdev_ and even after following the steps below the run submission fails, consider [getting help on the Hive Forum][help on forum].
 
 _accessdev_ was the server used for {{ model }} run submission workflow before the update to persistent sessions.<br>
 If you have a suite that was running on accessdev, you can run it using persistent sessions by carrying out the following steps:

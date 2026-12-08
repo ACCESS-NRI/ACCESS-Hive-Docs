@@ -112,10 +112,10 @@ Supported configurations:
 
 | Configuration | Reference | Branch name |
 |---------------|-----------|-------------|
-| piControl     | [CMIP7 experiment setup](https://wcrp-cmip.github.io/cmip7-guidance/docs/CMIP7/Experiment_set_up_and_Forcings/picontrol/) | release-piControl |
-| esm-piControl | [CMIP7 experiment setup](https://wcrp-cmip.github.io/cmip7-guidance/docs/CMIP7/Experiment_set_up_and_Forcings/esm-picontrol/) | release-esm-piControl |
-| historical    | [CMIP7 experiment setup](https://wcrp-cmip.github.io/cmip7-guidance/docs/CMIP7/Experiment_set_up_and_Forcings/historical/) | release-historical |
-| esm-historical | [CMIP7 experiment setup](https://wcrp-cmip.github.io/cmip7-guidance/docs/CMIP7/Experiment_set_up_and_Forcings/esm-hist/) | release-esm-historical |
+| piControl     | [CMIP7 experiment setup](https://wcrp-cmip.github.io/cmip7-guidance/latest/CMIP7/Experiment_set_up_and_Forcings/picontrol/) | release-piControl |
+| esm-piControl | [CMIP7 experiment setup](https://wcrp-cmip.github.io/cmip7-guidance/latest/CMIP7/Experiment_set_up_and_Forcings/esm-picontrol/) | release-esm-piControl |
+| historical    | [CMIP7 experiment setup](https://wcrp-cmip.github.io/cmip7-guidance/latest/CMIP7/Experiment_set_up_and_Forcings/historical/) | release-historical |
+| esm-historical | [CMIP7 experiment setup](https://wcrp-cmip.github.io/cmip7-guidance/latest/CMIP7/Experiment_set_up_and_Forcings/esm-hist/) | release-esm-historical |
 
 
 {%
@@ -298,7 +298,7 @@ Supported configurations:
     ### Create a custom {{ model }} build
 
     All executables required to run {{ model }} are pre-built into independent configurations using _Spack_.<br>
-    To customise {{ model }}'s build (e.g., to incorporate source-code changes to a component), see [Modify and build an ACCESS model's source code](/models/build_a_model/build_source_code#{{model|lower}}0).
+    To customise {{ model }}'s build (e.g., to incorporate source-code changes to a component), see [Modify and build an ACCESS model's source code](/models/build_a_model/build_source_code).
 
 ??? info "Controlling the diagnostics output by the model"
 
@@ -324,7 +324,7 @@ Supported configurations:
 
 For questions or help with {{ model }}, post a topic in the Earth System Model category of the
 [Earth System Model category of the ACCESS-Hive Forum](https://forum.access-hive.org.au/c/esm/earth-system-model/72).<br>
-For assistance from ACCESS-NRI, follow the [guidelines on how to get help](/about/user_support/#still-need-help).
+For assistance on how to request help from ACCESS-NRI, follow the [User support guidelines](/about/user_support).
 
 <custom-references>
 - Build infrastructure: [https://github.com/access-nri/access-esm1.6](https://github.com/access-nri/access-esm1.6)

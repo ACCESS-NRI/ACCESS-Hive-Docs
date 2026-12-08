@@ -110,7 +110,7 @@ Before downloading (cloning) a local copy of a configuration, you need to:
 
 - Know the `<repository>` and `<branch>` name of the configuration is stored under on GitHub. 
 - Create a location on _Gadi_ to store all your _payu_ experiments, `<configurations-directory>`, typically a folder under `$HOME`. This directory must exist before running _payu_.
-- Choose a directory name to store the experiment, `<control-directory>` (created by _payu_). The _control_ directory is a _Git_ repository. Experiments are saved as branches in this repository, making it possible to use the same _control_ directory for several experiments. For this reason, we recommend to always set the `<local-branch>`. For more information refer to this [_payu_ tutorial](https://forum.access-hive.org.au/t/access-om2-payu-tutorial/1750#select-experiment-12).
+- Choose a directory name to store the experiment, `<control-directory>` (created by _payu_). The _control_ directory is a _Git_ repository. Experiments are saved as branches in this repository, making it possible to use the same _control_ directory for several experiments. For this reason, we recommend to always set the `<local-branch>`. For more information refer to this [_payu_ tutorial](https://forum.access-hive.org.au/t/access-om2-payu-tutorial/1750).
 - Choose a name for your experiment, `<local-branch>`. It is recommended to choose a descriptive name, specific to your experiment. Note that the experiment name will be formed using the _control_ directory's name and this `<local-branch>` name.
 
 Then, you can get the chosen configuration using `payu clone`.
@@ -518,7 +518,7 @@ For more information, check [_payu_ Configuration Settings documentation](https:
     - `run` field: script is called after each model run successful execution, but prior to archiving the model output. If using `payu -n` for automatic resubmission, it is run for each submission.
     - `sync` field: script is called at the start of the sync PBS job.
     
-    For more information about specific `userscripts` fields, check the relevant section of [_payu_ Configuration Settings documentation](https://payu.readthedocs.io/en/stable/config.html#postprocessing).
+    For more information about specific `userscripts` fields, check the relevant section of [_payu_ Configuration Settings documentation](https://payu.readthedocs.io/en/stable/usage.html#postprocessing).
 
 ??? info "`postscript` field"
 
