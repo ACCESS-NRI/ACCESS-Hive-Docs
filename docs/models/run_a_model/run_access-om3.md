@@ -417,7 +417,7 @@ payu clone -b expt -B {{ example_branch }} -r ~/access-om3/prev_expt/archive/res
 
 ### Change model time-step
 
-Reducing the time-step is a common troubleshooting step when a model run crashes due to numerical instability. A model time step is an incremental slice of time in which the model moves forward in calendar time to update prognostic variables such as temperature, salinity and velocity. ACCESS-OM3 uses several time-steps for its different model components and coupler. The key ones are:
+Reducing the time-step is a common troubleshooting step when a model run crashes due to numerical instability. A model time-step is an incremental slice of time in which the model moves forward in calendar time to update prognostic variables such as temperature, salinity and velocity. ACCESS-OM3 uses several time-steps for its different model components and coupler. The key ones are:
 
 | Time-step | Controls | Configured in |
 |-----------|----------|---------------|
@@ -427,13 +427,15 @@ Reducing the time-step is a common troubleshooting step when a model run crashes
 | MOM6 tracer/thermodynamic | Tracer transport and thermodynamics | `DT_THERM` in `MOM_input` |
 | CICE6 thermodynamic (`dt`) | Sea-ice thermodynamics; automatically set to match the coupling time-step | *(set automatically — do not set in `ice_in`)* |
 
-For more technical detail, including the MOM6 TRACER_ADVECTION, CICE6 dynamic timesteps and WAVEWATCHIII timesteps, see the: [NUOPC driver time-steps documentation](https://access-om3-configs.access-hive.org.au/latest/infrastructure/NUOPC-driver/#time-steps).
+For more technical detail, including the MOM6 TRACER_ADVECTION, CICE6 dynamic time-steps and WAVEWATCHIII time-steps, see the: [NUOPC driver time-steps documentation](https://access-om3-configs.access-hive.org.au/latest/infrastructure/NUOPC-driver/#time-steps).
 
 For an experiment failing unexpectedly with numerical errors, reducing the model time-step can progress past transient instabilities. It may be hard to identify which time-step is related to the model crash, reducing the coupling time-step and MOM6 baroclinic time-step (`DT`) can be a sensible first approach.
 
 !!! note
 
-    Reducing these timesteps has a knock-on effect on the CICE6 thermodynamic (`dt`) and the actual barotropic time-steps. In CICE6, `dt` is set directly to the coupling time-step. In our configurations, the barotropic time-step is calculated internally by MOM6 rather than set directly and it is recalculated every baroclinic time-step. A shorter baroclinic time-step means the barotropic time-step is recalculated more often — likely resulting in a shorter barotropic time-step when conditions are close to a stability margin.
+    Reducing these time-steps has a knock-on effect on the CICE6 thermodynamic (`dt`) and the actual barotropic time-steps. In CICE6, `dt` is set directly to the coupling time-step. In our configurations, the barotropic time-step is calculated internally by MOM6 rather than set directly and it is recalculated every baroclinic time-step. A shorter baroclinic time-step means the barotropic time-step is recalculated more often — likely resulting in a shorter barotropic time-step when conditions are close to a stability margin.
+
+    The chosen time-step must be a whole fraction of the MOM6 tracer/thermodynamic time-step (`DT_THERM`).
 
 Practically, a common workflow is to halve the coupling and baroclinic time-steps:
 
