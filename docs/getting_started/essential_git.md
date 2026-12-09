@@ -370,7 +370,7 @@ git fetch origin
 git diff origin/main
 ```
 
-To only show the number of insertions and deletions per file:
+To only show a summary of the number of insertions and deletions per file:
 
 ---
 
@@ -388,28 +388,26 @@ The `git fetch` command downloads commits and updates remote-tracking branches w
 
 #### How to use {: .no-toc }
 
-To fetch updates from the remote repository, simply run
+To fetch updates from the remote repository, run
 
 ```
 git fetch
 ```
 
-This assumes that you have only one _remote_. The full command uses an optional _remote_ and an optional _branch_:
+This assumes that you have only one remote. The full command uses optional `remote` and `branch` arguments:
 
 ```
 git fetch [<remote>] [<branch>]
 ```
 
-When a branch is deleted from the remote repository, Git may still retain a local reference to that branch. Use the `-p` (or `--prune`) flag to clean up these outdated references while fetching remote updates. 
+When a branch is deleted from the remote repository, Git may still retain a local reference to that branch. Use the `-p` (or `--prune`) flag to clean up these outdated references while fetching remote updates:
 
 ```
 git fetch -p
 ```
 
 !!! tip "How pruning works"
-    For example, if `login-feature` has been deleted from the remote repository, `git fetch -p` removes it remote-tracking reference (`origin/login-feature`) from your local repository. 
-
-This does not delete your local branches or modify your working files. 
+    This does not delete your local branches or modify your working files, but only removes remote-tracking references (e.g., `origin/<branch-name>`) from your local repository.
 
 !!! tip "How `git fetch` differs from `git pull`"
     Unlike `git pull`, `git fetch` does not merge or rebase changes into your current branch. This makes it useful when you want to inspect remote updates before integrating them in your local repository.
@@ -434,14 +432,14 @@ Update the currently checked-out local branch:
 git pull
 ```
 
-The full command also uses an optional _remote_ and an optional _branch_:
+The full command also uses optional `remote` and `branch` arguments:
 
 ```
 git pull [<remote>] [<branch>]
 ```
 
 !!! warning "When local and remote branches have diverged"
-    If your local and remote branches have diverged (both contain commits that the other does not), `git pull` may report an error asking you to specify how to combine the changes.
+    If your local and remote branches have diverged, `git pull` may report an error asking you to specify how to combine the changes.
 
     See [`git merge`](#git-merge) and [`git rebase`](#git-rebase) for more details.
 
@@ -506,7 +504,7 @@ git switch --track origin/<remote_branch>
 
 ### Git merge
 
-`git merge` combines the histories of two branches. If the branches have diverged, Git will usually create a merge commit that keeps the history of both branches.
+`git merge` combines the histories of two branches. Git will usually create a merge commit that keeps the history of both branches.
 
 ```mermaid
 %%{init: {"themeVariables": {"git0": "#0077CC", "git1": "#A5CD3A"}}}%%
@@ -542,12 +540,6 @@ Then merge the other branch:
 git merge <branch-to-merge>
 ```
 
-For example:
-
-```
-git switch main
-git merge feature-branch
-```
 
 If Git cannot combine the changes automatically, it will report a merge conflict. Resolve the affected files and stage them:
 
@@ -676,7 +668,7 @@ Untracked files are not included unless we explicitly ask Git to include them.
 To include untracked files in the stash, use the `--include-untracked` option: 
 
 ```
-git stash push -m "Message for myself with untracked files" --include-untracked
+git stash push -m "Other message for myself" --include-untracked
 ```
 
 ##### 2. List stashes
@@ -690,7 +682,7 @@ git stash list
 <terminal-window>
 <terminal-line data="input">git stash list</terminal-line>
 <terminal-line>stash@{0}: WIP on main: &lt;commit&gt; Message for myself</terminal-line>
-<terminal-line>stash@{1}: WIP on main: &lt;commit&gt; Message for myself with untracked files included</terminal-line>
+<terminal-line>stash@{1}: WIP on main: &lt;commit&gt; Other message for myself</terminal-line>
 </terminal-window>
 
 To check the content of one specific stash, for example, `{0}`:
@@ -773,14 +765,13 @@ git reset --hard HEAD~1
 ```
 
 !!! danger "Discarding local changes"
-    `git reset --hard` discards uncommitted changes to tracked files and may remove untracked files that obstruct checkout. It can also remove local commits from the current branch's history. Check git status and git log, and preserve any work you need before proceeding.
-
-    Check [`git status`](#git-status) and [`git log`](#git-log), and preserve any work you need before proceeding.
+    `git reset --hard` discards uncommitted changes to tracked files and may remove untracked files. It can also remove local commits from the current branch's history. Check [`git status`](#git-status) and [`git log`](#git-log), and preserve any work you need before proceeding.
 
 To deliberately reset a local branch to the latest fetched state of a remote branch:
 
 ```
 git fetch origin
+git switch <branch>
 git reset --hard origin/<branch>
 ```
 
