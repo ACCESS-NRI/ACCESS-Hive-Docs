@@ -121,7 +121,7 @@ To create a local copy of a repository for development or contribution.
 
 To clone a repository, run:
 
-```bash
+```
 git clone <url>
 ```
 
@@ -130,7 +130,7 @@ git clone <url>
 
 By default, Git creates a directory with the same name as the repository. To specify a different local directory, use:
 
-```bash
+```
 git clone <url> <local_dir>
 ```
 
@@ -158,7 +158,7 @@ The `git add` command stages changes to be included in the next commit.
 
 To stage changes to a specific file:
 
-```bash
+```
 git add <file>
 ```
 
@@ -193,7 +193,7 @@ The `git commit` command records staged changes in the local repository's histor
 
 Once the relevant changes have been staged using [`git add`](#git-add), run:
 
-```bash
+```
 git commit -m "<message>"
 ```
 
@@ -229,19 +229,19 @@ The `git push` command uploads local commits to a remote repository.
 
 If the current branch already has an upstream branch configured, simply run:
 
-```bash
+```
 git push
 ```
 
 To push a branch to a specific remote repository:
 
-```bash
+```
 git push <remote> <branch>
 ```
 
 When pushing a newly created branch for the first time, use:
 
-```bash
+```
 git push -u origin <branch>
 ```
 
@@ -332,13 +332,13 @@ To view the details of the current HEAD:
 
 To view the details of a specific Git reference (e.g. a commit, branch or tag):
 
-```bash
+```
 git show <git-ref>
 ```
 
 To view the contents of a file at the specific commit: 
 
-```bash
+```
 git show <git-ref>:<file-path>
 ```
 
@@ -798,7 +798,7 @@ The `git restore` command restores file contents or removes changes from the sta
 
 To unstage a file without losing your edits:
 
-```bash
+```
 git restore --staged <file>
 ```
 
@@ -807,7 +807,7 @@ To discard unstaged changes to a tracked file:
 
 To restore a file from an earlier commit:
 
-```bash
+```
 git restore --source=<commit> <file>
 ```
 
@@ -831,13 +831,13 @@ The `git revert` command undoes the changes introduced by an existing commit by 
 
 Use [`git log`](#git-log) to find the commit hash of the commit you want to undo. Make sure your working tree is clean, then run:
 
-```bash
+```
 git revert <commit>
 ```
 
 To undo the most recent commit:
 
-```bash
+```
 git revert HEAD
 ```
 
@@ -845,14 +845,14 @@ Git normally opens an editor for the new commit message. Save and close the edit
 
 If Git reports conflicts, resolve the affected files, stage them and continue:
 
-```bash
+```
 git add <resolved-file>
 git revert --continue
 ```
 
 To cancel an in-progress revert:
 
-```bash
+```
 git revert --abort
 ```
 
