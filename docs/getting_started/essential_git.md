@@ -335,7 +335,7 @@ To view the details of a specific Git reference:
 git show <git-ref>
 ```
 
-To view the contents of a file at the specific commit: 
+To view the contents of a file for a specific Git reference: 
 
 ```
 git show <git-ref>:<file-path>
