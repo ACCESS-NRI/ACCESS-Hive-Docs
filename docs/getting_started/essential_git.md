@@ -486,18 +486,17 @@ Git switch allows us to switch the HEAD to a different branch.
 
 ##### Create a new branch {: .no-toc }
 
-To create a new branch that doesn't exist locally or on the remote repository:
 To switch to a branch that already exists locally:
+
 ```
 git switch <existing_branch>
 ```
 
 To create a new branch that doesn't exist locally:
+
 ```
 git switch -c <new_branch_name> [<source_branch>]
 ```
-This creates the new branch and switches to it.
-
 
 To create a local branch that tracks an existing remote branch:
 ```
@@ -663,69 +662,73 @@ Git stash works as a temporary save button. It lets us save changes that we are 
 
 #### How to use {: .no-toc }
 
-??? tip "1. Save changes"
+##### 1. Save changes
 
-    To save current changes to tracked files in the stash, with a message to help us remember what they are:
+To save current changes to tracked files in the stash, with a message to help us remember what they are:
 
-    <terminal-window>
-    <terminal-line data="input">git stash push -m "Message for myself"</terminal-line>
-    </terminal-window>
+```
+git stash push -m "Message for myself"
+```
 
-    Think of this as putting our changes into a virtual drawer and leaving a sticky note on it.
-    By default, `git stash` saves changes to tracked files that are modified or deleted.
-    Untracked files are not included unless we explicitly ask Git to include them.
+Think of this as putting our changes into a virtual drawer and leaving a sticky note on it.
+By default, `git stash` saves changes to tracked files that are modified or deleted.
+Untracked files are not included unless we explicitly ask Git to include them.
 
-    To include untracked files in the stash, use the `--include-untracked` option: 
+To include untracked files in the stash, use the `--include-untracked` option: 
 
-    <terminal-window>
-    <terminal-line data="input">git stash push -m "Message for myself with untracked files" --include-untracked</terminal-line>
-    </terminal-window>
+```
+git stash push -m "Message for myself with untracked files" --include-untracked
+```
 
-??? tip "2. List stashes"
+##### 2. List stashes
 
-    To see all the stashes you have created:
+To see all the stashes you have created:
 
-    <terminal-window>
-    <terminal-line data="input">git stash list</terminal-line>
-    <terminal-line>stash@{0}: WIP on main: &lt;commit&gt; Message for myself</terminal-line>
-    <terminal-line>stash@{1}: WIP on main: &lt;commit&gt; Message for myself with untracked files included</terminal-line>
-    </terminal-window>
+```
+git stash list
+```
 
-    To check the content of one specific stash, for example, `{0}`:
+<terminal-window>
+<terminal-line data="input">git stash list</terminal-line>
+<terminal-line>stash@{0}: WIP on main: &lt;commit&gt; Message for myself</terminal-line>
+<terminal-line>stash@{1}: WIP on main: &lt;commit&gt; Message for myself with untracked files included</terminal-line>
+</terminal-window>
 
-    <terminal-window>
-    <terminal-line data="input">git stash show -p stash@{0}</terminal-line>
-    </terminal-window>
+To check the content of one specific stash, for example, `{0}`:
 
-??? tip "3. Restore stashed changes"
+```
+git stash show -p stash@{0}
+```
 
-    To bring the changes from the most recent stash onto our current branch:
+##### 3. Restore stashed changes
 
-    <terminal-window>
-    <terminal-line data="input">git stash pop</terminal-line>
-    </terminal-window>
+To bring the changes from the most recent stash onto our current branch:
 
-    or
+```
+git stash pop
+```
 
-    <terminal-window>
-    <terminal-line data="input">git stash apply</terminal-line>
-    </terminal-window>
+or
 
-    The latter command leaves a copy in the stash.
+```
+git stash apply
+```
 
-??? tip "4. Clean up stash"
+The latter command leaves a copy in the stash.
 
-    To delete a specific stash:
+##### 4. Clean up stash
 
-    <terminal-window>
-    <terminal-line data="input">git stash drop stash@{0}</terminal-line>
-    </terminal-window>
+To delete a specific stash:
 
-    Or to clean up all stashes:
+```
+git stash drop stash@{0}
+```
 
-    <terminal-window>
-    <terminal-line data="input">git stash clear</terminal-line>
-    </terminal-window>
+Or to clean up all stashes:
+
+```
+git stash clear
+```
 
 ---
 
@@ -741,7 +744,7 @@ The `git reset` command can unstage changes or move the current branch to anothe
 - To unstage a file without losing your edits.
 - To undo local commits while keeping their changes.
 
-??? warning "Before using `git reset`"
+!!! warning "Before using `git reset`"
     This command is to be used carefully because it may delete the state of the current branch by changing its history and discarding uncommitted changes.
 
 #### How to use {: .no-toc }
@@ -770,7 +773,7 @@ To undo the latest local commit and discard all local changes:
 git reset --hard HEAD~1
 ```
 
-??? danger "Discarding local changes"
+!!! danger "Discarding local changes"
     `git reset --hard` discards uncommitted changes to tracked files and may remove untracked files that obstruct checkout. It can also remove local commits from the current branch's history. Check git status and git log, and preserve any work you need before proceeding.
 
     Check [`git status`](#git-status) and [`git log`](#git-log), and preserve any work you need before proceeding.
@@ -813,7 +816,7 @@ git restore --source=<commit> <file>
 
 This updates the file in your working tree without changing the current branch's history. Review and stage the changes if you want to commit them.
 
-??? danger "Discarding local changes"
+!!! danger "Discarding local changes"
     Restoring file contents can overwrite uncommitted edits. Use `git diff` to review your changes first and save anything you want to keep. Using `git restore --staged` alone does not discard edits in your working tree.
 
 ---
@@ -856,7 +859,7 @@ To cancel an in-progress revert:
 git revert --abort
 ```
 
-??? tip "Reverting a merge commit"
+!!! tip "Reverting a merge commit"
     Reverting a merge commit requires choosing which parent to treat as the mainline using `-m`. See the [official Git revert manual](https://git-scm.com/docs/git-revert) before reverting a merge commit.
 
 ### Reset, restore or revert?
