@@ -144,7 +144,7 @@ If you want work with an older release (for example to compare against older mod
 !!! tip
     _payu_ uses branches to differentiate between different experiments in the same local `git` repository.<br>
     For this reason, it is recommended to always set the cloned branch name (`expt` in the example above) to something meaningful for the planned experiment.<br>
-    For more information refer to this [payu tutorial](https://forum.access-hive.org.au/t/access-om2-payu-tutorial/1750#select-experiment-12).
+    For more information refer to this [payu tutorial](https://forum.access-hive.org.au/t/access-om2-payu-tutorial/1750).
 
 ### Run configuration
 
@@ -343,41 +343,30 @@ MOM6 diagnostic output is configured using the `diag_table` file. However, users
 The default `diag_table` file, along with the `diag_table_source.yaml` configuration file used to generate it, can be found in the _control_ directory. To create and use a custom `diag_table`, follow the instructions in the [`make_diag_table/README.md`](https://github.com/COSIMA/make_diag_table#make_diag_table).
 
 !!! warning
-    MOM6 provides the ability to vertically remap diagnostics onto user-defined vertical coordinates, including density coordinates (check [MOM6 vertically remapped diagnostics documentation](https://mom6.readthedocs.io/en/main/api/generated/pages/Diagnostics.html#vertically-remapped-diagnostics) for more information). Remapping to density coordinates can add substantially to the runtime of the model. The default `diag_table` used by {{ model }} includes diagnostics remapped to density coordinates. These should be removed for performance reasons if they are not needed.
+    MOM6 provides the ability to vertically remap diagnostics onto user-defined vertical coordinates, including density coordinates. Remapping to density coordinates can add substantially to the runtime of the model. The default `diag_table` used by {{ model }} includes diagnostics remapped to density coordinates. These should be removed for performance reasons if they are not needed.
 
 
 ### Change run length and restart period
 
 The run length, or model duration, can be reduced to minimise resource consumption when debugging and return faster feedback on changes.
 
-The run length and restart period are controlled by a set of parameters in the `CLOCK_attributes` section of the `nuopc.runconfig` file:
+The run length is set by `stop_option` and `stop_n` in the `CLOCK_attributes` section of the `nuopc.runconfig` file:
 
     CLOCK_attributes::
-    ﻿     ...
-    ﻿     restart_n = 1
-         restart_option = nyears
          ...
-         stop_n = 1
-         stop_option = nyears
-         ...
-
-The run length is controlled  by `stop_option` and `stop_n`.<br>
-Common options for `stop_option` are `ndays`, `nmonths` and `nyears`. `stop_n` provides the numerical count for `stop_option`.
-
-The restart period is controlled by `restart_option` and `restart_n`, which set *how often* restart files are written.<br>
-!!! tip
-    To be able to resume each run from a previous state, the model must save restart files at the end of each run. To achieve this, the `restart_*` fields should be set as a divisor of the time period defined by the `stop_*` values. For long and stable runs, disk usage can be reduced by pruning older restart files as a _payu_ post-processing step. For details, see [Pruning model restarts](/models/run_a_model/run_access-om3/#pruning-model-restarts).
-
-For example, to run a configuration for 2 months and write restart files at the end of the run, set the following in the `nuopc.runconfig` file:
-
-    CLOCK_attributes::
-    ﻿     ...
-    ﻿     restart_n = 2
-         restart_option = nmonths
-         ...
-         stop_n = 2
+         stop_n = 6
          stop_option = nmonths
          ...
+
+Common options for `stop_option` are `ndays`, `nmonths` and `nyears`. `stop_n` provides the numerical count for `stop_option`.
+
+Restart files are written at the end of every run (`write_restart_at_endofrun = .true.`), so changing the run length doesn't need any other changes. To write additional restarts during a run, set `restart_option` and `restart_n` (e.g. `restart_option = nmonths`, `restart_n = 3`).
+
+!!! note
+    In configurations from before December 2026, restarts are only written on the `restart_option`/`restart_n` schedule, so set these to the same values as `stop_option`/`stop_n`. Impacted configurations do not have `write_restart_at_endofrun = .true.` in the `nuopc.runconfig` file.
+
+!!! tip
+    For long and stable runs, disk usage can be reduced by pruning older restart files as a _payu_ post-processing step. For details, see [Pruning model restarts](#pruning-model-restarts).
 
 While the model run length can be shortened, it is recommended not to increase it.
 To run the model for longer than the default run length, conduct multiple runs, see 
@@ -608,7 +597,7 @@ Can specify run scripts or subcommands to be run at various stages of a _payu_ s
 - `setup` gets called if after model setup, but prior to model execution.
 - `archive` gets called after the model execution, but prior to model output archive.
   
-For more information about specific `userscripts` fields, check the relevant section of [_payu_ Configuration Settings documentation](https://payu.readthedocs.io/en/latest/config.html#postprocessing).
+For more information about specific `userscripts` fields, check the relevant section of [_payu_ Configuration Settings documentation](https://payu.readthedocs.io/en/stable/usage.html#postprocessing).
 
 ### Create a custom {{ model }} build
 All the executables needed to run {{ model }} are pre-built using _Spack_.<br>
@@ -619,8 +608,7 @@ To customise {{ model }}'s build, including changes in the source code of one of
 
 
 ## Get Help
-
-For further {{ model }} assistance, have a look at [general guidance](/about/user_support/#still-need-help) on how to request help from ACCESS-NRI. Specifically, consider creating a topic in the [COSIMA category of the ACCESS-Hive Forum](https://forum.access-hive.org.au/c/cosima/29). In the case of a configuration bug, please file a [GitHub issue here](https://github.com/ACCESS-NRI/access-om3-configs/issues/new?assignees=&labels=External&projects=&template=blank.md&title=). <br>
+For further {{ model }} assistance, follow the [User support guidelines](/about/user_support) on how to request help from ACCESS-NRI. Specifically, consider creating a topic in the [COSIMA category of the ACCESS-Hive Forum](https://forum.access-hive.org.au/c/cosima/29). In the case of a configuration bug, please file a [GitHub issue here](https://github.com/ACCESS-NRI/access-om3-configs/issues/new?assignees=&labels=External&projects=&template=blank.md&title=). <br>
 
 <custom-references>
 - [https://cosima.org.au](https://cosima.org.au)

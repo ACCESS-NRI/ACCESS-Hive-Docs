@@ -18,12 +18,49 @@
 -->
 
 <footer class="md-footer">
+  <!-- Add footer links here -->
+  <div class="md-footer-meta md-typeset md-grid footer-links">
+    {# Loop over each top-level section of the navigation (Getting Started, Models, ...). #}
+    {% for section in nav %}
+      {# Skip anything that is a single page with no items inside it. #}
+      {% if section.children %}
+        {# Find the section's landing page (index.md) and store it as "index". #}
+        {% set index = section.children | selectattr("is_index") | first %}
+        <div>
+          {# Column heading: links to the landing page, or the first child if none exists. #}
+          <h6><a href="{{ (index.url if index else section.children[0].url) | url }}">{{ section.title }}</a></h6>
+          <ul class="no-bullets">
+            {# List the items in this section, skipping the landing page (already the heading). #}
+            {% for item in section.children if not item.is_index %}
+              {% if item.children %}
+                {# Sub-section (e.g. "ACCESS Models"): link to its landing page or first page. #}
+                {% set sub = item.children | selectattr("is_index") | first %}
+                <li><a href="{{ (sub.url if sub else item.children[0].url) | url }}">{{ item.title }}</a></li>
+              {% else %}
+                {# Normal page or external link. External links open in a new tab. #}
+                <li><a href="{{ item.url | url }}"{% if item.is_link %} target="_blank" rel="noopener"{% endif %}>{{ item.title }}</a></li>
+              {% endif %}
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+  <hr>
   <div class="md-footer-meta md-typeset md-grid">
     <div class="funding">
       <div>Funded by</div>
       <div>
-        <a href="https://www.education.gov.au/ncris" target="_blank" rel="noopener" title="NCRIS">
-          <img src="{{ base_url }}/assets/footer-logos/ncris_logo.png" alt="logo">
+        <a
+          href="https://www.education.gov.au/ncris"
+          target="_blank"
+          rel="noopener"
+          title="NCRIS"
+        >
+          <img
+            src="{{ base_url }}/assets/footer-logos/ncris_logo.png"
+            alt="logo"
+          />
         </a>
       </div>
     </div>
@@ -31,46 +68,112 @@
     <div class="partners">
       <div>Partner Organisations</div>
       <div>
-        <a href="https://www.anu.edu.au" target="_blank" rel="noopener" title="The Australian National University">
-          <img src="{{ base_url }}/assets//footer-logos/anu_logo.svg" alt="logo">
+        <a
+          href="https://www.anu.edu.au"
+          target="_blank"
+          rel="noopener"
+          title="The Australian National University"
+        >
+          <img
+            src="{{ base_url }}/assets//footer-logos/anu_logo.svg"
+            alt="logo"
+          />
         </a>
-        <a href="https://www.bom.gov.au/" target="_blank" rel="noopener" title="Australian Bureau of Meteorology">
-          <img src="{{ base_url }}/assets/footer-logos/bom_logo_stacked_white.svg" alt="logo">
+        <a
+          href="https://www.bom.gov.au/"
+          target="_blank"
+          rel="noopener"
+          title="Australian Bureau of Meteorology"
+        >
+          <img
+            src="{{ base_url }}/assets/footer-logos/bom_logo_stacked_white.svg"
+            alt="logo"
+          />
         </a>
-        <a href="https://www.csiro.au/" target="_blank" rel="noopener" title="CSIRO">
-          <img src="{{ base_url }}/assets/footer-logos/csiro_logo.svg" alt="logo">
+        <a
+          href="https://www.csiro.au/"
+          target="_blank"
+          rel="noopener"
+          title="CSIRO"
+        >
+          <img
+            src="{{ base_url }}/assets/footer-logos/csiro_logo.svg"
+            alt="logo"
+          />
         </a>
-        <a href="https://www.monash.edu" target="_blank" rel="noopener" title="Monash University">
-          <img src="{{ base_url }}/assets/footer-logos/monash-university_logo.svg" alt="logo">
+        <a
+          href="https://www.monash.edu"
+          target="_blank"
+          rel="noopener"
+          title="Monash University"
+        >
+          <img
+            src="{{ base_url }}/assets/footer-logos/monash-university_logo.svg"
+            alt="logo"
+          />
         </a>
-        <a href="https://www.unimelb.edu.au" target="_blank" rel="noopener" title="The University of Melbourne">
-          <img src="{{ base_url }}/assets/footer-logos/university-of-melbourne_logo.svg" alt="logo">
+        <a
+          href="https://www.unimelb.edu.au"
+          target="_blank"
+          rel="noopener"
+          title="The University of Melbourne"
+        >
+          <img
+            src="{{ base_url }}/assets/footer-logos/university-of-melbourne_logo.svg"
+            alt="logo"
+          />
         </a>
-        <a href="https://www.unsw.edu.au" target="_blank" rel="noopener" title="The University of New South Wales">
-          <img src="{{ base_url }}/assets/footer-logos/university-of-nsw_logo.svg" alt="logo">
+        <a
+          href="https://www.unsw.edu.au"
+          target="_blank"
+          rel="noopener"
+          title="The University of New South Wales"
+        >
+          <img
+            src="{{ base_url }}/assets/footer-logos/university-of-nsw_logo.svg"
+            alt="logo"
+          />
         </a>
-        <a href="https://www.utas.edu.au" target="_blank" rel="noopener" title="The University of Tasmania">
-          <img src="{{ base_url }}/assets/footer-logos/UniTas_BM_H.svg" alt="logos">
+        <a
+          href="https://www.utas.edu.au"
+          target="_blank"
+          rel="noopener"
+          title="The University of Tasmania"
+        >
+          <img
+            src="{{ base_url }}/assets/footer-logos/UniTas_BM_H.svg"
+            alt="logos"
+          />
         </a>
-        <a href="https://www.antarctica.gov.au" target="_blank" rel="noopener" title="Australian Antarctic Program">
-          <img src="{{ base_url }}/assets/footer-logos/aad_logo_white.png" alt="logos">
+        <a
+          href="https://www.antarctica.gov.au"
+          target="_blank"
+          rel="noopener"
+          title="Australian Antarctic Program"
+        >
+          <img
+            src="{{ base_url }}/assets/footer-logos/aad_logo_white.png"
+            alt="logos"
+          />
         </a>
       </div>
     </div>
   </div>
-  <hr>
+  <hr />
   <div class="md-footer-meta__inner md-grid">
     <div class="footer-left-components">
       {% include "partials/copyright.html" %}
 
       <div class="md-copyright">
-        <a class="md-copyright__highlight underline" href="https://reporting.access-nri-store.cloud.edu.au/privacy">
+        <a
+          class="md-copyright__highlight underline"
+          href="https://reporting.access-nri-store.cloud.edu.au/privacy"
+        >
           Privacy notice
         </a>
       </div>
     </div>
-    {% if config.extra.social %}
-      {% include "partials/social.html" %}
-    {% endif %}    
+    {% if config.extra.social %} {% include "partials/social.html" %} {% endif
+    %}
   </div>
 </footer>

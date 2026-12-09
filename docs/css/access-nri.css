@@ -884,10 +884,30 @@ details.code {
   width: auto;
 }
 
+.md-social {
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+}
+
 .md-social > * {
   display: flex;
+  flex: 0 0 1.6rem;
+  width: 1.6rem;
+  height: 1.6rem;
   justify-content: center;
   align-items: center;
+}
+
+.md-social__link svg {
+  display: block;
+  width: 0.8rem;
+  height: 0.8rem;
+  max-height: none;
+  fill: currentColor;
+  vertical-align: baseline;
 }
 
 .md-footer hr {
@@ -908,8 +928,52 @@ details.code {
   text-align: center;
 }
 
-/* =============================================================== 
-  Header 
+/* =================================================
+   Footer Links CSS: Remove bullets in unordered list
+   ===================================================
+*/
+.md-typeset ul.no-bullets, 
+.md-typeset ul.no-bullets li {
+  list-style-type: none;  /* Remove the bullets */
+}
+
+.md-typeset ul.no-bullets {
+  padding: 0; /* Remove default left indentation */
+  margin: 0; /* Remove default top/bottom spacing */
+}
+
+.md-typeset ul.no-bullets li {
+  margin-left: 0; /* Remove left margin for each list item */
+}
+
+.md-footer-meta.md-typeset.md-grid.footer-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); /* 3 columns x 2 rows at full width */
+  gap: 1.5em 2em;
+  padding: 1rem 0.2rem;
+  margin-inline: auto;
+  padding: 1rem 1.5rem;
+}
+
+.footer-links li, 
+.footer-links li a {
+  font-size: 0.6rem;
+  opacity: 0.80;
+}
+
+.footer-links h6 a:hover{
+  opacity: 0.80;
+  transition: opacity 0.2s;
+}
+
+.footer-links li a:hover {
+  opacity: 0.65;
+  transition: opacity 0.2s;
+}
+
+/* ===============
+   Header 
+   ===============
 */
 /* Main title */
 .md-header__title {
@@ -1297,6 +1361,23 @@ img.terminal-switch:hover ~ .terminal-switch-tooltip {
   display: revert;
 }
 
+/* ==============================================================
+   Announcement bar 
+   ==============================================================*/
+
+.announce-bar { 
+  color: var(--nri-light-blue) !important;
+  display: block;
+  text-align: center;
+  border: 1px solid var(--nri-orange);
+  border-radius: 0.35rem;
+  padding: 0.6rem;
+}
+
+.announce-bar:hover {
+  color: var(--nri-blue) !important;
+}
+
 /* =============================================================== 
   External links
 */
@@ -1485,3 +1566,4 @@ div.release-table td:nth-child(3) {
 div.release-table td:nth-child(4) {
   background-color: var(--success-bg) 
 }
+

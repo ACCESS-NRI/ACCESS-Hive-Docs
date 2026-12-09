@@ -22,7 +22,7 @@ ACCESS-NRI has released the following [{{ model }} configurations][run_access-am
 
 - **Atmosphere**: [UM13.8](/models/model_components/atmosphere#unified-model-um).
 
-- **Aerosols and Atmospheric Chemistry**: [GLOMAP](/models/model_components/aerosols_atmospheric_chemistry#glomap) and [UKCA](/models/model_components/aerosols_atmospheric_chemistry#UKCA).
+- **Aerosols and Atmospheric Chemistry**: [GLOMAP](/models/model_components/aerosols_atmospheric_chemistry#glomap) and [UKCA](/models/model_components/aerosols_atmospheric_chemistry#ukca).
 
 - **Land**: {{model}} uses [CABLE](/models/model_components/land#cable) for most land interactions, complemented by [JULES](/models/model_components/land#jules) for processes not available in CABLE.
 

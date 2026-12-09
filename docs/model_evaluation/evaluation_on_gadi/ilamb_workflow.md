@@ -67,7 +67,7 @@ To learn more about how to adjust the _ILAMB_ setup, refer to the official [ILAM
 ACCESS-NRI maintains a collection of benchmark comparisons for the ACCESS community, including comparisons with data from CMIP. See the [workflow documentation](https://ilamb-workflow.readthedocs.io/en/latest/source/ILAMB.html#ilamb-cmip-confrontations-maintained-by-access-nri) for details.
 
 
-In the following example, [ACCESS-ESM1.5](/models/access_models/access-esm#access-esm1.5) is compared with two other ESM models:
+In the following example, [ACCESS-ESM1.5](/models/access_models/access-esm#access-esm15) is compared with two other ESM models:
 
 - [BCC ESM1 (Beijing Climate Center Earth System Model version 1)](https://gmd.copernicus.org/articles/13/977/2020/)
 - [CanESM5 (Canadian Earth System Model version 5)](https://gmd.copernicus.org/articles/12/4823/2019/gmd-12-4823-2019.html)

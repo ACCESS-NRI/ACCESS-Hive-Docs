@@ -4,7 +4,7 @@ The Earth System Model Evaluation Tool (ESMValTool) is a tool developed for eval
 
 
 ## 2025 ACCESS Workshop
-- Training session with [ACCESS-ENSO-recipes](https://github.com/ACCESS-NRI/ACCESS-ENSO-recipes/tree/main/training2025)
+- Training session with [ACCESS-ENSO-recipes](https://github.com/ACCESS-NRI/ACCESS-ENSO-recipes/tree/main/training/2025)
 
 ## 2024 Training day CMIP7 Hackathon
 - [CMIP7 Evaluation Hackathon tutorial](https://access-nri.github.io/CMIP7_MED_Hackathon/)

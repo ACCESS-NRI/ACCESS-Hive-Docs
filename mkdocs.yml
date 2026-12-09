@@ -137,6 +137,7 @@ nav:
       - Land: models/model_components/land.md
       - Ocean: models/model_components/ocean.md
       - Sea Ice: models/model_components/sea-ice.md
+      - Wave: models/model_components/wave.md
       - Aerosols and Atmospheric Chemistry: models/model_components/aerosols_atmospheric_chemistry.md
       - Biogeochemistry Land: models/model_components/bgc_land.md
       - Biogeochemistry Ocean: models/model_components/bgc_ocean.md
@@ -194,6 +195,7 @@ nav:
     - ESMValTool: tutorials/esmvaltool.md
     - ILAMB: tutorials/ilamb.md
     - Payu: tutorials/payu.md
+    - Payu tutorial - COSIMA Cryosphere Workshop 2026: tutorials/2026_COSIMA_cryosphere_payu_tutorial.md
 
   - Community Resources:
     - community_resources/index.md
@@ -241,9 +243,21 @@ extra:
     - icon: fontawesome/brands/linkedin
       link: https://www.linkedin.com/in/access-nri
       name: ACCESS-NRI on Linkedin
+    - icon: fontawesome/brands/youtube
+      link: https://www.youtube.com/@AustraliasClimateSimulator
+      name: ACCESS-NRI on YouTube
+    - icon: fontawesome/brands/github
+      link: https://github.com/ACCESS-NRI/
+      name: ACCESS-NRI GitHub Organisation
   analytics:
     provider: google
     property: G-JVWLTHSQWM
+    
+  # Set `enabled: true` to show an announcement banner.
+  announcement: 
+    enabled: false
+    text: 🚀 Technical Setup | 2026 Land and Coupled Modelling Workshop 📚 ✨ 
+    link: "community_resources/access_workshop_2026"
   #   feedback:
   #     title: Was this page helpful?
   #     ratings:

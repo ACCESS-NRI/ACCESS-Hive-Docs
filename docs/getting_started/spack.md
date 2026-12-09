@@ -79,13 +79,15 @@ git clone https://github.com/ACCESS-NRI/ACCESS-TEST.git
 ```
 
 ### Activate the environment
-Activate the _Spack_ environment inside the `ACCESS-TEST` directory by running:
+Change the working directory to `ACCESS-TEST` and activate the _Spack_ environment by running:
 ```
-spack env activate -p ./ACCESS-TEST
+cd ACCESS-TEST
+spack env activate -p .
 ```
 <terminal-window>
-    <terminal-line data="input">spack env activate -p ./ACCESS-TEST</terminal-line>
-    <terminal-line data="input" directory="[ACCESS-TEST]" class="spack" lineDelay=0></terminal-line>
+    <terminal-line data="input">cd ACCESS-TEST</terminal-line>
+    <terminal-line data="input" directory="~/ACCESS-TEST">spack env activate -p .</terminal-line>
+    <terminal-line data="input" directory="[ACCESS-TEST] ~/ACCESS-TEST" class="spack" lineDelay=0></terminal-line>
 </terminal-window>
 
 ### Compile packages
@@ -105,7 +107,7 @@ spack install
 
 <terminal-window lineDelay=0>
     <!-- spack concretize -->
-    <terminal-line lineDelay=600 directory="[test]" class="spack" data="input">spack concretize -f</terminal-line>
+    <terminal-line lineDelay=600 directory="[ACCESS-TEST] ~/ACCESS-TEST" class="spack" data="input">spack concretize -f</terminal-line>
     <terminal-line>...</terminal-line>
     <terminal-line lineDelay=2000><span class="spack-indigo">\==></span> Concretized 1 spec:</terminal-line>
     <terminal-line>
@@ -119,7 +121,7 @@ spack install
         <span class="spack-grey keep-blanks"> -   &lt;spec-id&gt;        </span> ^&lt;spack-package&gt;<span class="spack-cyan">@&lt;version-info&gt;</span><span class="spack-indigo">&lt;build-info&gt;</span> <span class="spack-pink">&lt;architecture-info&gt;</span>
     </terminal-line>
     <!-- spack install -->
-    <terminal-line directory="[test]" class="spack" lineDelay=2000 data="input">
+    <terminal-line directory="[ACCESS-TEST] ~/ACCESS-TEST" class="spack" lineDelay=2000 data="input">
         spack install
     </terminal-line>
     <terminal-line>
@@ -166,7 +168,7 @@ spack find --install-tree local
 
 <terminal-window lineDelay=0>
     <!-- spack find -->
-    <terminal-line directory="[test]" class="spack" data="input" lineDelay=600>spack find --install-tree local</terminal-line>
+    <terminal-line directory="[ACCESS-TEST] ~/ACCESS-TEST" class="spack" data="input" lineDelay=600>spack find --install-tree local</terminal-line>
     <terminal-line lineDelay=500><span class="spack-indigo">\==></span> In environment &lt;/path/to/environment/ACCESS-TEST&gt;</terminal-line>
     <terminal-line><span class="spack-indigo">\==></span> 1 root specs</terminal-line>
     <terminal-line>-- <span class="spack-pink">no arch</span> / <span class="spack-green">no compilers</span> ---------------------------------------</terminal-line>
@@ -197,12 +199,13 @@ spack find --install-tree local
 Packages installed into an environment are linked into that environment's view.
 
 ```
-ls ./ACCESS-TEST/.spack-env/view/bin
+ls .spack-env/view/bin
 ```
 ### Cleanup
 ```
 spack uninstall --all
 spack env deactivate
+cd ..
 rm -rf ACCESS-TEST
 ```
 
