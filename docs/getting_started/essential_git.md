@@ -329,7 +329,7 @@ To view the details of the current HEAD:
 git show
 ```
 
-To view the details of a specific Git reference (e.g. a commit, branch or tag):
+To view the details of a specific Git reference:
 
 ```
 git show <git-ref>
