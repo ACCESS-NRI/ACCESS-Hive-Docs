@@ -441,7 +441,7 @@ The full command also uses an optional _remote_ and an optional _branch_:
 git pull [<remote>] [<branch>]
 ```
 
-??? warning "When local and remote branches have diverged"
+!!! warning "When local and remote branches have diverged"
     If your local and remote branches have diverged (both contain commits that the other does not), `git pull` may report an error asking you to specify how to combine the changes.
 
     See [`git merge`](#git-merge) and [`git rebase`](#git-rebase) for more details.
@@ -638,7 +638,7 @@ While in a merge-conflict state, to cancel the rebase and return to the state be
 git rebase --abort
 ```
 
-??? warning "Rebasing: things to keep in mind"
+!!! warning "Rebasing: things to keep in mind"
 
     - **Avoid rebasing shared branches.** Rebase rewrites commit history, which can cause problems for others working from the same commits.
 
