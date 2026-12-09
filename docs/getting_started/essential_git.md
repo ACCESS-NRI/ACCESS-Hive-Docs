@@ -195,9 +195,6 @@ git commit -m "<message>"
 
 For example:
 
-<terminal-window>
-<terminal-line data="input">git commit -m "Update installation instructions"</terminal-line>
-</terminal-window>
 
 To modify the most recent commit, use:
 
