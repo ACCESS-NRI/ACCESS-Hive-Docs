@@ -356,14 +356,6 @@ function playVideoWhenVisible() {
   })
 }
 
-// Table sort 
-function tableSort() {
-  var tables = document.querySelectorAll("article table:not([class])")
-  tables.forEach(function(table) {
-    new Tablesort(table)
-  })
-}
-
 // Join all functions
 function main() {
   hideTocItems();
@@ -374,7 +366,6 @@ function main() {
   makeCitationLinks();
   setUpPermalinks();
   playVideoWhenVisible();
-  tableSort();
 }
 
 // Run all functions after every navigation event
