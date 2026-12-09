@@ -137,11 +137,6 @@ git clone <url> <local_dir>
 
 For example:
 
-<terminal-window lineDelay="200">
-    <terminal-line data="input">
-        git clone https://github.com/ACCESS-NRI/ACCESS-Hive-Docs.git
-    </terminal-line>
-</terminal-window>
 
 ---
 
