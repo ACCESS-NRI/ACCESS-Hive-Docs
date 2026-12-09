@@ -31,10 +31,10 @@ In the ACCESS Community, you'll use Git for tasks such as running models with pa
 
 Designed for users with some familiarity with Git, it helps you find **which commands to use, when and how**.
 
-??? note "Before running Git commands"
+!!! note "Before running Git commands"
     All the following commands, with the exception of `git clone`, are meant to be run from inside your local repository. The examples below use generic branch names such as `main` and `feature`. Replace these with the branch names used in your repository.
 
-??? info "How to read the command syntax"
+!!! info "How to read the command syntax"
     Angle brackets, such as `<branch>`, indicate placeholders to replace with your own values. Square brackets, such as `[<remote>]` indicate optional arguments. Do not type the brackets.
 
 ## Find the right Git command
@@ -164,15 +164,15 @@ git add <file>
 
 To stage all changes in the repository:
 
-<terminal-window>
-    <terminal-line data="input">git add -A</terminal-line>
-<terminal-window>
+```
+git add -A
+```
 
 To interactively select which changes to stage:
 
-<terminal-window>
-    <terminal-line data="input">git add -p</terminal-line>
-<terminal-window>
+```
+git add -p
+```
 
 ??? tip "Review your staged changes"
 
@@ -205,11 +205,11 @@ For example:
 
 To modify the most recent commit, use:
 
-<terminal-window>
-<terminal-line data="input">git commit --amend</terminal-line>
-</terminal-window>
+```
+git commit --amend
+```
 
-??? warning "Amending commits rewrites history"
+!!! warning "Amending commits rewrites history"
 
     Amending a commit rewrites its history. Avoid amending commits that other people are already working from.
 
@@ -263,9 +263,9 @@ The `git status` command shows the current branch, staged changes, unstaged chan
 
 #### How to use {: .no-toc }
 
-<terminal-window>
-<terminal-line data="input">git status</terminal-line>
-</terminal-window>
+```
+git status
+```
 
 ---
 
@@ -279,9 +279,9 @@ Use `git log` to see the history of the repository.
 
 The basic command is
 
-<terminal-window>
-<terminal-line data="input">git log</terminal-line>
-</terminal-window>
+```
+git log
+```
 
 and you may add some optional flags such as `[<--oneline>]` for a compact summary and `[<--graph>]` to visualise branch history.
 
@@ -303,11 +303,11 @@ For example,
 
 To inspect the changes made in each commit, including merge commits, use:
 
-<terminal-window>
-    <terminal-line data="input">git log -c</terminal-line>
-</terminal-window>
+```
+git log -c
+```
 
-??? note "Understanding combined diffs"
+!!! note "Understanding combined diffs"
     For merge commits, `-c` compares the merge result with all its parent commits at once. Only files that differ from all parents are included in the combined diff.
 
 ---
@@ -326,9 +326,9 @@ The `git show` command lets you look into specific Git references.
 
 To view the details of the current HEAD:
 
-<terminal-window>
-<terminal-line data="input">git show</terminal-line>
-</terminal-window>
+```
+git show
+```
 
 To view the details of a specific Git reference (e.g. a commit, branch or tag):
 
@@ -391,9 +391,9 @@ The `git fetch` command downloads commits and updates remote-tracking branches w
 
 To fetch updates from the remote repository, simply run
 
-<terminal-window>
-<terminal-line data="input">git fetch</terminal-line>
-</terminal-window>
+```
+git fetch
+```
 
 This assumes that you have only one _remote_. The full command uses an optional _remote_ and an optional _branch_:
 
@@ -403,16 +403,16 @@ git fetch [<remote>] [<branch>]
 
 When a branch is deleted from the remote repository, Git may still retain a local reference to that branch. Use the `-p` (or `--prune`) flag to clean up these outdated references while fetching remote updates. 
 
-<terminal-window>
-<terminal-line data="input">git fetch -p</terminal-line>
-</terminal-window>
+```
+git fetch -p
+```
 
-??? tip "How pruning works"
+!!! tip "How pruning works"
     For example, if `login-feature` has been deleted from the remote repository, `git fetch -p` removes it remote-tracking reference (`origin/login-feature`) from your local repository. 
 
 This does not delete your local branches or modify your working files. 
 
-??? tip "How `git fetch` differs from `git pull`"
+!!! tip "How `git fetch` differs from `git pull`"
     Unlike `git pull`, `git fetch` does not merge or rebase changes into your current branch. This makes it useful when you want to inspect remote updates before integrating them in your local repository.
 
 ---
@@ -431,9 +431,9 @@ The `git pull` command updates your remote-tracking branches _and_ updates the l
 
 Update the currently checked-out local branch:
 
-<terminal-window>
-<terminal-line data="input">git pull</terminal-line>
-</terminal-window>
+```
+git pull
+```
 
 The full command also uses an optional _remote_ and an optional _branch_:
 
@@ -754,21 +754,21 @@ The `git reset` command can unstage changes or move the current branch to anothe
 
 For example, to undo the latest local commit but keep its changes staged:
 
-<terminal-window>
-    <terminal-line data="input">git reset --soft HEAD~1</terminal-line>
-</terminal-window>
+```
+git reset --soft HEAD~1
+```
 
 To undo the latest local commit and keep its changes unstaged:
 
-<terminal-window>
-    <terminal-line data="input">git reset --mixed HEAD~1</terminal-line>
-</terminal-window>
+```
+git reset --mixed HEAD~1
+```
 
 To undo the latest local commit and discard all local changes:
 
-<terminal-window>
-    <terminal-line data="input">git reset --hard HEAD~1</terminal-line>
-</terminal-window>
+```
+git reset --hard HEAD~1
+```
 
 ??? danger "Discarding local changes"
     `git reset --hard` discards uncommitted changes to tracked files and may remove untracked files that obstruct checkout. It can also remove local commits from the current branch's history. Check git status and git log, and preserve any work you need before proceeding.
