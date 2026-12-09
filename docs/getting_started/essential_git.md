@@ -127,7 +127,7 @@ git clone <url>
 ```
 
 !!! tip "Where to find the repository url?"
-    Navigate to the repository home page on GitHub, click the green **Code** button and copy the URL.
+    To get the repository URL, navigate to the repository home page on GitHub, click the green **Code** button and copy the URL.
 
 By default, Git creates a directory with the same name as the repository. To specify a different local directory, use:
 
