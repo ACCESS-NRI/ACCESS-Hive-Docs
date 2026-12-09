@@ -125,7 +125,7 @@ To clone a repository, run:
 git clone <url>
 ```
 
-??? tip "Where to find the repository url?"
+!!! tip "Where to find the repository url?"
     Navigate to the repository home page on GitHub, click the green **Code** button and copy the URL.
 
 By default, Git creates a directory with the same name as the repository. To specify a different local directory, use:
@@ -174,7 +174,7 @@ To interactively select which changes to stage:
 git add -p
 ```
 
-??? tip "Review your staged changes"
+!!! tip "Review your staged changes"
 
     Use [`git status`](#git-status) to check which changes have been staged, or [`git diff --staged`](#git-diff) to review the changes before committing.
 
