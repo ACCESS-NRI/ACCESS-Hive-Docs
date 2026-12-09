@@ -357,12 +357,12 @@ function playVideoWhenVisible() {
 }
 
 // Table sort 
-document$.subscribe(function() {
+function tableSort() {
   var tables = document.querySelectorAll("article table:not([class])")
   tables.forEach(function(table) {
     new Tablesort(table)
   })
-})
+}
 
 // Join all functions
 function main() {
@@ -374,6 +374,7 @@ function main() {
   makeCitationLinks();
   setUpPermalinks();
   playVideoWhenVisible();
+  tableSort();
 }
 
 // Run all functions after every navigation event
