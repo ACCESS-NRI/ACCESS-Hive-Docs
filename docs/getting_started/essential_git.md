@@ -270,7 +270,7 @@ Use `git log` to see the history of the repository.
 
 #### How to use {: .no-toc }
 
-The basic command is
+The basic command to show the commit history of the current HEAD:
 
 ```
 git log
