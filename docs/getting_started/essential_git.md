@@ -32,10 +32,10 @@ In the ACCESS Community, you'll use Git for tasks such as running models with pa
 Designed for users with some familiarity with Git, it helps you find **which commands to use, when and how**.
 
 ??? note "Before running Git commands"
-All the following commands, with the exception of `git clone`, are meant to be run from inside your local repository. The examples below use generic branch names such as `main` and `feature`. Replace these with the branch names used in your repository.
+    All the following commands, with the exception of `git clone`, are meant to be run from inside your local repository. The examples below use generic branch names such as `main` and `feature`. Replace these with the branch names used in your repository.
 
 ??? info "How to read the command syntax"
-Angle brackets, such as `<branch>`, indicate placeholders to replace with your own values. Square brackets, such as `[<remote>]` indicate optional arguments. Do not type the brackets.
+    Angle brackets, such as `<branch>`, indicate placeholders to replace with your own values. Square brackets, such as `[<remote>]` indicate optional arguments. Do not type the brackets.
 
 ## Find the right Git command
 
@@ -126,7 +126,7 @@ git clone <url>
 ```
 
 ??? tip "Where to find the repository url?"
-Navigate to the repository home page on GitHub, click the green **Code** button and copy the URL.
+    Navigate to the repository home page on GitHub, click the green **Code** button and copy the URL.
 
 By default, Git creates a directory with the same name as the repository. To specify a different local directory, use:
 
