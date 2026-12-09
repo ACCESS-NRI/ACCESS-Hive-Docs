@@ -300,7 +300,7 @@ git log --graph --oneline
 </terminal-window>
 </div>
 
-To inspect the changes made in each commit, including merge commits, use:
+To also inspect the changes made in each commit, including merge commits, use:
 
 ```
 git log -c
