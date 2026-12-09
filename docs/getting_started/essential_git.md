@@ -276,9 +276,15 @@ The basic command to show the commit history of the current HEAD:
 git log
 ```
 
-and you may add some optional flags such as `[<--oneline>]` for a compact summary and `[<--graph>]` to visualise branch history.
+To show the history of a specific Git reference:
+```
+git log <git-ref>
+```
 
-For example,
+To visualise the history in a compact graph:
+```
+git log --graph --oneline
+```
 
 <div markdown="0">
 <terminal-window lineDelay="200">
