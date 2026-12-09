@@ -146,7 +146,7 @@ The `git add` command stages changes to be included in the next commit.
 
 #### When to use {: .no-toc }
 
-- To prepare new or modified files for a commit.
+- To prepare added, deleted or modified files for a commit.
 - To selectively include changes in the next commit.
 - To stage files after resolving merge or rebase conflicts.
 
