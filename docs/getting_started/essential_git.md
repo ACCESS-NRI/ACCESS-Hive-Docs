@@ -10,6 +10,7 @@
 *[unstaged changes]: Changes to tracked files that you have not yet selected for your next commit.
 *[commit hash]: A unique ID that Git uses to identify a commit.
 *[Git reference]: Usually a branch, tag or commit hash that points to a Git object.
+*[Git references]: Usually branches, tags or commit hashes that point to Git objects.
 *[tag]: A label that usually marks a particular commit, such as a software release.
 *[diverged]: Both branches have commits that the other branch does not have.
 *[merge commit]: A commit that joins two or more lines of development.
