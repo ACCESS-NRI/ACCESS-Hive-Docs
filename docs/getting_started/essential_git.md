@@ -90,7 +90,7 @@ The table below contains useful Git commands that are used frequently in Git wor
 | [`git add`](#git-add) [📖](https://git-scm.com/docs/git-add "Official Git manual: git add")                 | `git add <file>`              | Stage changes for the next commit.                |
 | [`git branch`](#git-branch) [📖](https://git-scm.com/docs/git-branch "Official Git manual: git branch")     | `git branch -a`               | List local and remote-tracking branches.          |
 | [`git clone`](#git-clone) [📖](https://git-scm.com/docs/git-clone "Official Git manual: git clone")         | `git clone <url>`             | Create a local copy of a repository.              |
-| [`git commit`](#git-commit) [📖](https://git-scm.com/docs/git-commit "Official Git manual: git commit")     | `git commit -m "<message>"`   | Record staged changes.                            |
+| [`git commit`](#git-commit) [📖](https://git-scm.com/docs/git-commit "Official Git manual: git commit")     | `git commit -m '<message>'`   | Record staged changes.                            |
 | [`git diff`](#git-diff) [📖](https://git-scm.com/docs/git-diff "Official Git manual: git diff")             | `git diff`                    | Inspect unstaged changes.                         |
 | [`git fetch`](#git-fetch) [📖](https://git-scm.com/docs/git-fetch "Official Git manual: git fetch")         | `git fetch`                   | Download remote updates without integrating them. |
 | [`git log`](#git-log) [📖](https://git-scm.com/docs/git-log "Official Git manual: git log")                 | `git log --oneline`           | View commit history.                              |
