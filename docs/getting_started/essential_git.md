@@ -364,7 +364,7 @@ The `git diff` commands shows differences between two Git references.
 | `git diff <git-ref>`             | `<git-ref>` against current HEAD.                                |
 | `git diff <git-ref1> <git-ref2>` | `<git-ref1>` against `<git-ref2>`.                               |
 
-To inspect changes introduced by your branch since it diverged from `origin/main`:
+For example, to inspect changes introduced by your feature branch since it was branched off `origin/main`:
 
 ```
 git fetch origin
