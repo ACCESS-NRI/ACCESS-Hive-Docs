@@ -19,8 +19,8 @@
 *[merge conflict]: Git cannot combine changes automatically and needs you to decide what to keep.
 *[merge conflicts]: Changes that Git cannot combine automatically and needs you to resolve.
 *[tracked files]: Files that Git already knows about and monitors for changes.
-*[untracked files]: Files that Git does not yet track.
-*[Untracked files]: Files that Git does not yet track.
+*[untracked files]: Files that Git does not monitor for changes.
+*[Untracked files]: Files that Git does not monitor for changes.
 *[fast-forward]: Moving a branch forward to a newer commit without creating a merge commit.
 *[linear history]: A sequence of commits that follows a single line, without branching merge commits.
 
@@ -187,7 +187,7 @@ The `git commit` command records staged changes in the local repository's histor
 Once the relevant changes have been staged using [`git add`](#git-add), run:
 
 ```
-git commit -m "<message>"
+git commit -m '<message>'
 ```
 
 For example:
@@ -212,7 +212,7 @@ The `git push` command uploads local commits to a remote repository.
 #### When to use {: .no-toc }
 
 - To share local commits with others.
-- To publish a newly created branch to a remote repository.
+- To publish a newly-created branch to a remote repository.
 - To update an existing pull request with additional commits.
 
 #### How to use {: .no-toc }
@@ -229,7 +229,7 @@ To push a branch to a specific remote repository:
 git push <remote> <branch>
 ```
 
-When pushing a newly created branch for the first time, use:
+When pushing a newly-created branch for the first time, use:
 
 ```
 git push -u origin <branch>
@@ -284,7 +284,7 @@ git log --graph --oneline
 ```
 
 <div markdown="0">
-<terminal-window lineDelay="200">
+<terminal-window lineDelay="0">
     <terminal-line data="input">git log --graph --oneline</terminal-line>
     <terminal-line>* <span class="nri-orange-color">a8f3c21</span> (<span class="git-cyan">HEAD</span> -&gt; <span class="git-green">main</span>) Add documentation</terminal-line>
     <terminal-line>*   <span class="nri-orange-color">b7e2d14</span> Merge branch 'feature-login'</terminal-line>
@@ -315,7 +315,7 @@ The `git show` command lets you look into specific Git references.
 #### When to use {: .no-toc }
 
 - You already know the commit you care about and want to see its message, metadata and diff in one shot.
-- You want to see what a specific file looked like at a specific past commit.
+- You want to see what a specific file looked like at a specific commit.
 - You want to double-check a tag's message and what commit it points to.
 
 #### How to use {: .no-toc }
@@ -368,6 +368,10 @@ git diff origin/main
 ```
 
 To only show a summary of the number of insertions and deletions per file:
+
+```
+git diff --stat
+```
 
 ---
 
