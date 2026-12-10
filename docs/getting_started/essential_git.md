@@ -10,6 +10,8 @@
 *[stage]: Select the changes to include in your next commit.
 *[stages]: Selects the changes to include in your next commit.
 *[unstaged changes]: Changes to tracked files that you have not yet selected for your next commit.
+*[Unstage]: Remove the files from the staging area.
+*[unstage]: Remove the files from the staging area.
 *[commit hash]: A unique ID that Git uses to identify a commit.
 *[Git reference]: Usually a branch, tag or commit hash that points to a Git object.
 *[Git references]: Usually branches, tags or commit hashes that point to Git objects.
@@ -718,7 +720,7 @@ The `git reset` command can unstage changes or move the current branch to anothe
 
 - Use `git reset` when the state of the branch needs to be changed to the state of another branch. e.g., synchronising two branches.
 - To unstage a file without losing your edits.
-- To undo local commits while keeping their changes.
+- To undo local commits while keeping their file changes.
 
 !!! warning "Before using `git reset`"
     This command is to be used carefully because it may delete the state of the current branch by changing its history and discarding uncommitted changes.
@@ -764,7 +766,7 @@ git reset --hard origin/<branch>
 
 ### Git restore
 
-The `git restore` command restores file contents or removes changes from the staging area without moving the current branch or rewriting commit history.
+The `git restore` command is used to discard uncommitted changes in your working directory or unstage files from the staging area.
 
 #### When to use {: .no-toc }
 
@@ -782,8 +784,11 @@ git restore --staged <file>
 
 To discard unstaged changes to a tracked file:
 
+```
+git restore <file>
+```
 
-To restore a file from an earlier commit:
+To pull a version of a file from an existing commit:
 
 ```
 git restore --source=<commit> <file>
@@ -828,11 +833,12 @@ git add <resolved-file>
 git revert --continue
 ```
 
-To cancel an in-progress revert:
+!!! tip 
+    To cancel an in-progress revert:
 
-```
-git revert --abort
-```
+    ```
+    git revert --abort
+    ```
 
 !!! tip "Reverting a merge commit"
     Reverting a merge commit requires choosing which parent to treat as the mainline using `-m`. See the [official Git revert manual](https://git-scm.com/docs/git-revert) before reverting a merge commit.
@@ -843,8 +849,8 @@ git revert --abort
 | ---------------------------------------------------- | -------------------------------------- |
 | Unstage a file without losing edits                  | `git restore --staged <file>`          |
 | Discard unstaged edits to a tracked file             | `git restore <file>`                   |
-| Restore a file from an earlier commit                | `git restore --source=<commit> <file>` |
-| Undo the latest local commit but keep changes staged | `git reset --soft HEAD~1`              |
+| Pull a version of a file from an existing commit     | `git restore --source=<commit> <file>` |
+| Undo the latest commit but keep changes staged       | `git reset --soft HEAD~1`              |
 | Undo a shared commit without rewriting history       | `git revert <commit>`                  |
 
 <custom-references>
