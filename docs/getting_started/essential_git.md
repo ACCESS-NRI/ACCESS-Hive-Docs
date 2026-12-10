@@ -7,6 +7,8 @@
 *[working tree]: The files you can see and edit in your local repository.
 *[staging area]: The place where Git collects the changes you want to include in your next commit.
 *[staged changes]: Changes you have selected to include in your next commit.
+*[stage]: Select the changes to include in your next commit.
+*[stages]: Selects the changes to include in your next commit.
 *[unstaged changes]: Changes to tracked files that you have not yet selected for your next commit.
 *[commit hash]: A unique ID that Git uses to identify a commit.
 *[Git reference]: Usually a branch, tag or commit hash that points to a Git object.
@@ -132,9 +134,6 @@ By default, Git creates a directory with the same name as the repository. To spe
 ```
 git clone <url> <local_dir>
 ```
-
-For example:
-
 
 ---
 
