@@ -411,19 +411,18 @@ git fetch -p
     This does not delete your local branches or modify your working files, but only removes remote-tracking references (e.g., `origin/<branch-name>`) from your local repository.
 
 !!! tip "How `git fetch` differs from `git pull`"
-    Unlike `git pull`, `git fetch` does not merge or rebase changes into your current branch. This makes it useful when you want to inspect remote updates before integrating them in your local repository.
+    Unlike `git pull`, `git fetch` does not update your current branch. This makes it useful when you want to inspect remote updates before integrating them in your local repository.
 
 ---
 
 ### Git pull
 
-The `git pull` command updates your remote-tracking branches _and_ updates the local branch in your current workspace to match the remote.
+The `git pull` command updates your remote-tracking branches and updates the local branch in your current workspace to match the remote.
 
 #### When to use {: .no-toc }
 
 - At the beginning of your work.
-- To update the local branch in your current workspace when there are no uncommitted changes or potential merge conflicts from the remote-tracking branch.
-- To update the local branch in your current workspace when you are prepared to resolve merge conflicts coming from the remote-tracking branch.
+- To update the local branch in your current workspace when there are no potential merge conflicts from the remote-tracking branch.
 
 #### How to use {: .no-toc }
 
@@ -440,9 +439,7 @@ git pull [<remote>] [<branch>]
 ```
 
 !!! warning "When local and remote branches have diverged"
-    If your local and remote branches have diverged, `git pull` may report an error asking you to specify how to combine the changes.
-
-    See [`git merge`](#git-merge) and [`git rebase`](#git-rebase) for more details.
+    If your local and remote branches have diverged, `git pull` may report an error asking you to specify how to combine the changes. See [`git merge`](#git-merge) and [`git rebase`](#git-rebase) for more details.
 
 ---
 
@@ -529,34 +526,26 @@ gitGraph
 
 #### How to use {: .no-toc }
 
-First, switch to the branch that should receive the changes:
+First, switch to the branch that should receive the changes, and then merge the other branch:
 
 ```
 git switch <target-branch>
-```
-
-Then merge the other branch:
-
-```
 git merge <branch-to-merge>
 ```
 
 
-If Git cannot combine the changes automatically, it will report a merge conflict. Resolve the affected files and stage them:
+If Git cannot combine the changes automatically, it will report a merge conflict. Resolve the affected files, stage them and then continue:
 
 ```
 git add <resolved-file>
-```
-
-Then, continue:
-```
 git merge --continue
 ```
 
-While in a merge-conflict state, to cancel the merge and return to the state before it started:
-```
-git merge --abort
-```
+!!! tip
+    While in a merge-conflict state, to cancel the merge and return to the state before it started:
+    ```
+    git merge --abort
+    ```
 
 ---
 
@@ -564,7 +553,7 @@ git merge --abort
 
 `git rebase` moves your branch commits so they are replayed on top of another branch. This can create a cleaner, more linear history.
 
-A common workflow is to update a feature branch with the latest changes from `main`:
+A common workflow is to update a feature branch with the latest changes from `origin/main`:
 
 ```
 git switch feature-branch
@@ -600,8 +589,8 @@ gitGraph
     commit id: "Commit B"
     commit id: "Commit C"
     branch feature
-    commit id: "Commit D'"
-    commit id: "Commit E'"
+    commit id: "Commit D*"
+    commit id: "Commit E*"
 ```
 
 #### When to use {: .no-toc }
@@ -612,26 +601,21 @@ gitGraph
 
 #### Resolving rebase conflicts {: .no-toc }
 
-If Git finds a conflict during the rebase, resolve the affected files and stage them:
+If Git finds a conflict during the rebase, resolve the affected files, stage them, and then continue:
 
 ```
 git add <resolved-file>
-```
-
-Then, continue:
-
-```
 git rebase --continue
 ```
 
-While in a merge-conflict state, to cancel the rebase and return to the state before it started:
+!!! tip
+    While in a merge-conflict state, to cancel the rebase and return to the state before it started:
 
-```
-git rebase --abort
-```
+    ```
+    git rebase --abort
+    ``` 
 
 !!! warning "Rebasing: things to keep in mind"
-
     - **Avoid rebasing shared branches.** Rebase rewrites commit history, which can cause problems for others working from the same commits.
 
     - **Rebase your own feature branches when appropriate.** It can help incorporate upstream changes and maintain a linear commit history.
