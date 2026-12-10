@@ -389,13 +389,13 @@ The `git fetch` command downloads commits and updates remote-tracking branches w
 
 #### How to use {: .no-toc }
 
-To fetch updates from the remote repository, run
+To fetch updates from the default remote repository (usually `origin`), run:
 
 ```
 git fetch
 ```
 
-This assumes that you have only one remote. The full command uses optional `remote` and `branch` arguments:
+The full command uses optional `remote` and `branch` arguments:
 
 ```
 git fetch [<remote>] [<branch>]
