@@ -53,7 +53,7 @@ There are optional flags when running a recipe which you can use to change from 
 - `--output_dir` which you can set in a location you have access to and enough space for the files, e.g. with `--output_dir /scratch/<PROJECT>/<USER>/esmvaltool_output`
 - `--remove_preproc_dir=false` will keep all preprocessor output data files. Set to `true` to remove after a successful run if you don't require them.
 
-See the [ESMValTool running documentation page](http://docs.esmvaltool.org/projects/ESMValCore/en/latest/quickstart/run.html) for more information.
+See the [ESMValTool running documentation page](https://docs.esmvaltool.org/projects/ESMValCore/en/latest/quickstart/run.html) for more information.
 
 
 ### Using ESMValCore API in a Jupyter notebook
