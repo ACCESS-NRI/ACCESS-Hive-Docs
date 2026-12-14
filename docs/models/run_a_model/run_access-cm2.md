@@ -160,7 +160,7 @@ To run {{ model }}, access to multiple software and MOSRS authentication is need
 
 ### Cylc setup {: #cylc }
 
-[_Cylc_](https://cylc.github.io/cylc-doc/7.8.8/html/index.html) (pronounced ‘silk’) is a workflow manager that automatically executes tasks according to the model's main cycle script `suite.rc`. _Cylc_ controls how the job will be run and manages the time steps of each model component. It also monitors all tasks, reporting any errors that may occur.
+[_Cylc_](https://cylc.github.io/cylc-doc/7.8.8/html/index.html) (pronounced ‘silk’) is a workflow manager that automatically executes tasks according to the model's main cycle script `suite.rc`. _Cylc_ controls how the job will be run and manages the timesteps of each model component. It also monitors all tasks, reporting any errors that may occur.
 
 To get the _Cylc_ setup required to run {{ model }}, execute the following commands:
 ```
@@ -330,7 +330,7 @@ When the suite runs, its configuration files are copied on _Gadi_ inside `/scrat
 An {{ model }} suite comprises several tasks, such as checking out code repositories, compiling and building the different model components, running the model, etc. The workflow of these tasks is controlled by _Cylc_.
 
 ### Cylc
-[`Cylc`](https://cylc.github.io/cylc-doc/7.8.8/html/index.html) (pronounced ‘silk’) is a workflow manager that automatically executes tasks according to the model's main cycle script `suite.rc`. _Cylc_ controls how the job will be run and manages the time steps of each submodel. It also monitors all tasks, reporting any errors that may occur.
+[`Cylc`](https://cylc.github.io/cylc-doc/7.8.8/html/index.html) (pronounced ‘silk’) is a workflow manager that automatically executes tasks according to the model's main cycle script `suite.rc`. _Cylc_ controls how the job will be run and manages the timesteps of each submodel. It also monitors all tasks, reporting any errors that may occur.
 
 To run an {{ model }} suite run the following command from within the suite directory:
 ```

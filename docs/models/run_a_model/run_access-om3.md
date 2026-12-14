@@ -450,12 +450,12 @@ MOM6 timesteps are set in the `MOM_input` file. To set a new baroclinic or barot
 
 ```
 DT = 900.0                      !   [s]
-                                ! The (baroclinic) dynamics time step.  The time-step that is actually used will
+                                ! The (baroclinic) dynamics timestep.  The timestep that is actually used will
                                 ! be an integer fraction of the forcing timestep (DT_FORCING in ocean-only mode
                                 ! or the coupling timestep in coupled mode.)
 DTBT = -0.9                     !   [s or nondim] default = -0.98
-                                ! The barotropic time step, in s. DTBT is only used with the split explicit time
-                                ! stepping. To set the time step automatically based the maximum stable value
+                                ! The barotropic timestep, in s. DTBT is only used with the split explicit time
+                                ! stepping. To set the timestep automatically based the maximum stable value
                                 ! use 0, or a negative value gives the fraction of the stable value. Setting
                                 ! DTBT to 0 is the same as setting it to -0.98. The value of DTBT that will
                                 ! actually be used is an integer fraction of DT, rounding down.
