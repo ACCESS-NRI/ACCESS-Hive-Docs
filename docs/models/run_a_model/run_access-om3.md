@@ -349,34 +349,23 @@ The default `diag_table` file, along with the `diag_table_source.yaml` configura
 
 The run length, or model duration, can be reduced to minimise resource consumption when debugging and return faster feedback on changes.
 
-The run length and restart period are controlled by a set of parameters in the `CLOCK_attributes` section of the `nuopc.runconfig` file:
+The run length is set by `stop_option` and `stop_n` in the `CLOCK_attributes` section of the `nuopc.runconfig` file:
 
     CLOCK_attributes::
-    ﻿     ...
-    ﻿     restart_n = 1
-         restart_option = nyears
          ...
-         stop_n = 1
-         stop_option = nyears
-         ...
-
-The run length is controlled  by `stop_option` and `stop_n`.<br>
-Common options for `stop_option` are `ndays`, `nmonths` and `nyears`. `stop_n` provides the numerical count for `stop_option`.
-
-The restart period is controlled by `restart_option` and `restart_n`, which set *how often* restart files are written.<br>
-!!! tip
-    To be able to resume each run from a previous state, the model must save restart files at the end of each run. To achieve this, the `restart_*` fields should be set as a divisor of the time period defined by the `stop_*` values. For long and stable runs, disk usage can be reduced by pruning older restart files as a _payu_ post-processing step. For details, see [Pruning model restarts](/models/run_a_model/run_access-om3/#pruning-model-restarts).
-
-For example, to run a configuration for 2 months and write restart files at the end of the run, set the following in the `nuopc.runconfig` file:
-
-    CLOCK_attributes::
-    ﻿     ...
-    ﻿     restart_n = 2
-         restart_option = nmonths
-         ...
-         stop_n = 2
+         stop_n = 6
          stop_option = nmonths
          ...
+
+Common options for `stop_option` are `ndays`, `nmonths` and `nyears`. `stop_n` provides the numerical count for `stop_option`.
+
+Restart files are written at the end of every run (`write_restart_at_endofrun = .true.`), so changing the run length doesn't need any other changes. To write additional restarts during a run, set `restart_option` and `restart_n` (e.g. `restart_option = nmonths`, `restart_n = 3`).
+
+!!! note
+    In configurations from before December 2026, restarts are only written on the `restart_option`/`restart_n` schedule, so set these to the same values as `stop_option`/`stop_n`. Impacted configurations do not have `write_restart_at_endofrun = .true.` in the `nuopc.runconfig` file.
+
+!!! tip
+    For long and stable runs, disk usage can be reduced by pruning older restart files as a _payu_ post-processing step. For details, see [Pruning model restarts](#pruning-model-restarts).
 
 While the model run length can be shortened, it is recommended not to increase it.
 To run the model for longer than the default run length, conduct multiple runs, see 
@@ -414,56 +403,58 @@ payu clone -b expt -B {{ example_branch }} -r ~/access-om3/prev_expt/archive/res
 !!! warning
     Note that the restart flag used here will only be applied if there is no restart directory in archive, and so does not have to be removed for subsequent submissions. See [Payu docs](https://payu.readthedocs.io/en/stable/config.html#miscellaneous) for further details.
 
-### Change model time-step
+### Change model timestep
 
-Reducing the time-step is a common troubleshooting step when a model run crashes due to numerical instability. A model time step is an incremental slice of time in which the model moves forward in calendar time to update prognostic variables such as temperature, salinity and velocity. ACCESS-OM3 uses several time-steps for its different model components and coupler. The key ones are:
+Reducing the timestep is a common troubleshooting step when a model run crashes due to numerical instability. A model timestep is an incremental slice of time in which the model moves forward in calendar time to update prognostic variables such as temperature, salinity and velocity. ACCESS-OM3 uses several timesteps for its different model components and coupler. The key ones are:
 
-| Time-step | Controls | Configured in |
+| Timestep | Controls | Configured in |
 |-----------|----------|---------------|
-| Coupling / driver time-step | How often the model components (ocean, sea ice, atmosphere forcing) exchange information | `nuopc.runseq` |
-| MOM6 baroclinic | 3-D ocean dynamics; often called "the" model time-step | `DT` in `MOM_input` |
+| Coupling / driver timestep | How often the model components (ocean, sea ice, atmosphere forcing) exchange information | `nuopc.runseq` |
+| MOM6 baroclinic | 3-D ocean dynamics; often called "the" model timestep | `DT` in `MOM_input` |
 | MOM6 barotropic | Sea-surface height and depth-averaged velocity | `DTBT` in `MOM_input` |
 | MOM6 tracer/thermodynamic | Tracer transport and thermodynamics | `DT_THERM` in `MOM_input` |
-| CICE6 thermodynamic (`dt`) | Sea-ice thermodynamics; automatically set to match the coupling time-step | *(set automatically — do not set in `ice_in`)* |
+| CICE6 thermodynamic (`dt`) | Sea-ice thermodynamics; automatically set to match the coupling timestep | *(set automatically — do not set in `ice_in`)* |
 
-For more technical detail, including the MOM6 TRACER_ADVECTION, CICE6 dynamic timesteps and WAVEWATCHIII timesteps, see the: [NUOPC driver time-steps documentation](https://access-om3-configs.access-hive.org.au/latest/infrastructure/NUOPC-driver/#time-steps).
+For more technical detail, including the MOM6 TRACER_ADVECTION, CICE6 dynamic timesteps and WAVEWATCHIII timesteps, see the: [NUOPC driver timesteps documentation](https://access-om3-configs.access-hive.org.au/latest/infrastructure/NUOPC-driver/#time-steps).
 
-For an experiment failing unexpectedly with numerical errors, reducing the model time-step can progress past transient instabilities. It may be hard to identify which time-step is related to the model crash, reducing the coupling time-step and MOM6 baroclinic time-step (`DT`) can be a sensible first approach.
+For an experiment failing unexpectedly with numerical errors, reducing the model timestep can progress past transient instabilities. It may be hard to identify which timestep is related to the model crash, reducing the coupling timestep and MOM6 baroclinic timestep (`DT`) can be a sensible first approach.
 
 !!! note
 
-    Reducing these timesteps has a knock-on effect on the CICE6 thermodynamic (`dt`) and the actual barotropic time-steps. In CICE6, `dt` is set directly to the coupling time-step. In our configurations, the barotropic time-step is calculated internally by MOM6 rather than set directly and it is recalculated every baroclinic time-step. A shorter baroclinic time-step means the barotropic time-step is recalculated more often — likely resulting in a shorter barotropic time-step when conditions are close to a stability margin.
+    Reducing these timesteps has a knock-on effect on the CICE6 thermodynamic (`dt`) and the actual barotropic timesteps. In CICE6, `dt` is set directly to the coupling timestep. In our configurations, MOM6 calculates the barotropic timestep internally, recalculating it at each baroclinic timestep. Shortening the baroclinic timestep therefore increases the frequency of this recalculation and may lead to a shorter barotropic timestep, particularly when conditions are close to the stability limit.
 
-Practically, a common workflow is to halve the coupling and baroclinic time-steps:
+    The coupling timestep and baroclinic timestep must be chosen such that `DT_THERM` (the MOM6 tracer/thermodynamic timestep) is an integer multiple of the chosen timestep.
 
-1. Halve the coupling time-step in `nuopc.runseq` and `DT` in `MOM_input`.
+In practice, a common approach is to halve both the coupling and baroclinic timesteps:
+
+1. Halve the coupling timestep in `nuopc.runseq` and `DT` in `MOM_input`.
 1. Restart the run from the last successfully written restart file via `payu sweep` and `payu run`.
-1. Once the model runs stably for a few start-run-stop-restart cycles, return the time-steps to their original values if desired.
+1. Once the model runs stably for a few start-run-stop-restart cycles, return the timesteps to their original values if desired.
 
-#### Change the coupling time-step
+#### Change the coupling timestep
 
-The coupling time-step is set (in seconds) at the top of the `nuopc.runseq`
+The coupling timestep is set (in seconds) at the top of the `nuopc.runseq`
 file:
 
 ```
 runSeq::
-  @900        # <-- coupling time-step in seconds (here, 900 s = 15 minutes)
+  @900        # <-- coupling timestep in seconds (here, 900 s = 15 minutes)
 ```
 
-Here is an [example](https://github.com/ACCESS-NRI/access-om3-configs/blob/release-MC_25km_jra_ryf-2.0-beta/nuopc.runseq#L2). To change the coupling time-step, edit this value. 
+Here is an [example](https://github.com/ACCESS-NRI/access-om3-configs/blob/release-MC_25km_jra_ryf-2.0-beta/nuopc.runseq#L2). To change the coupling timestep, edit this value. 
 
-#### Change the MOM6 time-steps
+#### Change the MOM6 timesteps
 
-MOM6 time-steps are set in the `MOM_input` file. To set a new baroclinic or barotropic time-step, modify the following:
+MOM6 timesteps are set in the `MOM_input` file. To set a new baroclinic or barotropic timestep, modify the following:
 
 ```
 DT = 900.0                      !   [s]
-                                ! The (baroclinic) dynamics time step.  The time-step that is actually used will
-                                ! be an integer fraction of the forcing time-step (DT_FORCING in ocean-only mode
+                                ! The (baroclinic) dynamics timestep.  The timestep that is actually used will
+                                ! be an integer fraction of the forcing timestep (DT_FORCING in ocean-only mode
                                 ! or the coupling timestep in coupled mode.)
 DTBT = -0.9                     !   [s or nondim] default = -0.98
-                                ! The barotropic time step, in s. DTBT is only used with the split explicit time
-                                ! stepping. To set the time step automatically based the maximum stable value
+                                ! The barotropic timestep, in s. DTBT is only used with the split explicit time
+                                ! stepping. To set the timestep automatically based the maximum stable value
                                 ! use 0, or a negative value gives the fraction of the stable value. Setting
                                 ! DTBT to 0 is the same as setting it to -0.98. The value of DTBT that will
                                 ! actually be used is an integer fraction of DT, rounding down.
