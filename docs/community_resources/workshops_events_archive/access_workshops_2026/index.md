@@ -26,7 +26,7 @@
 **Where**: Naarm/Melbourne, Australia
 
 <div class="card-container">
-    <a href="land_and_coupled_modelling_workshop/technical_setup" class="horizontal-card" target="_blank">
+    <a href="land_and_coupled_modelling_workshop/technical_setup" class="horizontal-card">
         <div class="card-image-container">
             <img src="/assets/ACCESS_icon_publications.png" class="img-contain"></img> 
         </div>

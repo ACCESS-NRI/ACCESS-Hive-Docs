@@ -191,12 +191,16 @@ nav:
 
   - Tutorials:
     - tutorials/index.md
-    - ACCESS-CM2: tutorials/models.md
-    - ACCESS-NRI Intake Catalogue: tutorials/intake.md
+    - ACCESS models: 
+      - tutorials/models.md
+      - ACCESS-AM3: https://access-am3-configs.access-hive.org.au/training/CWLCM-2026/
+      - ACCESS-ESM1.6: community_resources/workshops_events_archive/access_workshops_2026/land_and_coupled_modelling_workshop/esm1p6_tutorial.md
+    - ACCESS-NRI Data Catalogue: tutorials/catalogue.md
     - ESMValTool: tutorials/esmvaltool.md
     - ILAMB: tutorials/ilamb.md
-    - Payu: tutorials/payu.md
-    - Payu tutorial - COSIMA Cryosphere Workshop 2026: tutorials/2026_COSIMA_cryosphere_payu_tutorial.md
+    - Payu: 
+      - tutorials/payu.md
+      - COSIMA Cryosphere Workshop 2026: tutorials/2026_COSIMA_cryosphere_payu_tutorial.md
 
   - Community Resources:
     - community_resources/index.md

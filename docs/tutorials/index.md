@@ -1,6 +1,6 @@
 # Training and Tutorials
 
-This space is intended to colate training materials created by ACCESS-NRI.
+This space is intended to collate training materials created by ACCESS-NRI.
 The training material can be directly relevant to ACCESS and its model components, such as:
 
 - using coupled models and model components
