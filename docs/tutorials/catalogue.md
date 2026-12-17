@@ -5,7 +5,7 @@ The ACCESS-NRI catalogue is also accessible through the interactive website whic
 
 ## 2026 Land and coupled modelling workshop
 - [Setup instructions](/community_resources/workshops_events_archive/access_workshops_2026/land_and_coupled_modelling_workshop/are_setup_data_catalogue) 
-during the walk through of using the data catalogues and the [Interactive Data Catalogue](https://access-nri.github.io/interactive-data-catalogue/).
+used during the walkthrough of using the data catalogues and the [Interactive Data Catalogue](https://access-nri.github.io/interactive-data-catalogue/).
 
 ## 2023 ACCESS workshop
 1. [Getting set up on the ARE](https://github.com/ACCESS-NRI/workshop-training-2023/blob/main/intake/ARE_setup_guide.md)
