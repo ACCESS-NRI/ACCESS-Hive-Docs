@@ -1,7 +1,7 @@
 # ACCESS-NRI Data Catalogue
 
 The ACCESS-NRI Intake catalogue aims to provide a way for Python users to discover and load data across a broad range of climate data products available on _Gadi_. For an introduction, see [ACCESS-NRI Intake catalogue](/model_evaluation/data/finding/access_nri_intake). 
-The ACCESS-NRI catalogue is also accessible through the interactive website which has additional features, see [Interactive Gatalogue](/model_evaluation/data/finding/interactive_catalogue).
+The ACCESS-NRI catalogue is also accessible through the interactive website which has additional features, see [Interactive Catalogue](/model_evaluation/data/finding/interactive_catalogue).
 
 ## 2026 Land and coupled modelling workshop
 - [Setup instructions](/community_resources/workshops_events_archive/access_workshops_2026/land_and_coupled_modelling_workshop/are_setup_data_catalogue) 

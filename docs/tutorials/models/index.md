@@ -1,6 +1,6 @@
 # ACCESS models 
 
-For some how to guides, refer to the [run a model](/models/run_a_model) page.
+For how-to guides, see the [Run a model](/models/run_a_model) page.
 
 ## ACCESS-AM3
 

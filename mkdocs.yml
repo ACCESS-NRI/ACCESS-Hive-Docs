@@ -198,7 +198,7 @@ nav:
     - ACCESS-NRI Data Catalogue: tutorials/catalogue.md
     - ESMValTool: tutorials/esmvaltool.md
     - ILAMB: tutorials/ilamb.md
-    - Payu: 
+    - Payu:
       - tutorials/payu/index.md
       - COSIMA Cryosphere Workshop 2026: tutorials/payu/2026_COSIMA_cryosphere_payu_tutorial.md
 
